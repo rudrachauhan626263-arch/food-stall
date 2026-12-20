@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140B19">
+<meta name="description" content="Diya Delights: fresh food and mojitos, a VR Arena and handmade eco products. Order, book and track at our fest stall.">
+<title>Diya Delights</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23170D1C'/%3E%3Cpath d='M32 8c6 10 10 18 0 30C22 26 26 18 32 8Z' fill='%23F2A83B'/%3E%3Cpath d='M12 40q20 22 40 0Z' fill='%23C2622F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#140B19; --bg2:#1B1021; --card:#22142A; --card2:#2A1A33; --line:#382540; --line2:#4A3352;
+  --text:#F7EBD8; --muted:#CBB8A6; --faint:#A8927F;
+  --gold:#F2A83B; --gold2:#F2C14E; --gold-ink:#1A0F12;
+  --blue:#9DB2FF; --blue-ink:#141026; --green:#8DD0A0; --green-ink:#0F1F14; --red:#FF8A7A;
+  --serif:Fraunces, Georgia, serif; --sans:Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 50% -120px, rgba(242,168,59,.13), transparent 70%), radial-gradient(600px 400px at 110% 40%, rgba(157,178,255,.05), transparent 70%)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+p{margin:0}
+.wrap{max-width:480px;margin:0 auto;padding:22px 20px 150px;min-height:100vh;display:flex;flex-direction:column;gap:26px}
+.wide{max-width:980px}
+.serif{font-family:var(--serif)}
+.it{font-style:italic;font-weight:400}
+.muted{color:var(--muted)} .faint{color:var(--faint)}
+.gold{color:var(--gold)}
+h1{margin:0;font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.02em}
+h2.label{margin:0 0 4px 2px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.stack{display:flex;flex-direction:column}
+.row-c{display:flex;align-items:center}
+.g4{gap:4px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g14{gap:14px}.g16{gap:16px}.g20{gap:20px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px}
+.tile{flex:none;width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* entrance animation */
+.enter > *{animation:rise .55s var(--ease) both}
+.enter > *:nth-child(2){animation-delay:.05s}.enter > *:nth-child(3){animation-delay:.1s}.enter > *:nth-child(4){animation-delay:.15s}
+.enter > *:nth-child(5){animation-delay:.2s}.enter > *:nth-child(6){animation-delay:.25s}.enter > *:nth-child(n+7){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes slideUp{from{transform:translate(-50%,120%)}to{transform:translate(-50%,0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.iconbtn{width:44px;height:44px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-decoration:none;flex:none;transition:transform .15s}
+.iconbtn:active{transform:scale(.92)}
+.brand{font-family:var(--serif);font-size:18px;font-weight:600;text-decoration:none}
+.brand span{font-style:italic;font-weight:400;color:var(--gold)}
+.badge{position:relative}
+.badge i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:800;font-style:normal;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+
+/* hero */
+.eyebrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+.eyebrow .fest{letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.live{display:flex;align-items:center;gap:7px}
+.live b{width:8px;height:8px;border-radius:4px;display:inline-block;box-shadow:0 0 0 0 currentColor;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(242,168,59,.6)}80%,100%{box-shadow:0 0 0 9px rgba(242,168,59,0)}}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding-top:4px}
+.hero h1{font-size:56px;line-height:1}
+.hero .tag{margin-top:12px;font-size:16px;color:var(--muted);max-width:310px}
+.diya{position:relative;width:190px;height:170px}
+.diya svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 2.6s ease-in-out infinite}
+.flame2{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.9s ease-in-out infinite reverse}
+@keyframes flicker{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.97,1.04) skewX(2deg)}40%{transform:scale(1.02,.97) skewX(-2deg)}60%{transform:scale(.98,1.05) skewX(1deg)}80%{transform:scale(1.01,.98) skewX(-1deg)}}
+.halo{animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.spark{position:absolute;bottom:60%;width:4px;height:4px;border-radius:2px;background:var(--gold2);opacity:0;animation:float 4s linear infinite}
+@keyframes float{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-120px)}}
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#2E2215;border:1px solid #5A4220;font-size:14px;color:#F6DDB3}
+.notice.closed{background:#2E1518;border-color:#5A2A30;color:#F6C9C3}
+
+/* home options */
+.opt{position:relative;overflow:hidden;text-decoration:none;display:flex;align-items:center;gap:16px;padding:18px;min-height:92px;border-radius:22px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);transition:transform .2s var(--ease),border-color .2s}
+.opt::after{content:"";position:absolute;inset:0;background:radial-gradient(240px 120px at 0% 50%, var(--c), transparent 70%);opacity:.10;pointer-events:none}
+.opt:hover{border-color:var(--line2)} .opt:active{transform:scale(.98)}
+.opt .t{font-family:var(--serif);font-size:23px;font-weight:600}
+.opt .d{font-size:14px;color:var(--muted)}
+.opt .arr{transition:transform .2s var(--ease)} .opt:hover .arr{transform:translateX(4px)}
+.chiprow{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:700}
+.insta{text-decoration:none;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:linear-gradient(100deg,#2B1730,#22142A);border:1px solid var(--line)}
+.insta .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.insta .h{font-size:16px;font-weight:800}
+
+/* menu rows */
+.row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);transition:border-color .2s,opacity .2s}
+.row.in{border-color:#5A4220}
+.row.out{opacity:.55}
+.row .name{font-size:16px;font-weight:700}
+.row .desc{font-size:13px;color:var(--muted)}
+.row .price{font-size:15px;font-weight:800;margin-top:2px}
+.soldout{flex:none;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:12px;background:#3A2028;color:var(--red)}
+.add{flex:none;min-width:78px;height:44px;border-radius:22px;border:1.5px solid currentColor;background:transparent;font-size:15px;font-weight:800;transition:transform .12s,background .2s}
+.add:active{transform:scale(.92)}
+.stepper{flex:none;height:44px;border-radius:22px;display:flex;align-items:center;animation:pop .25s var(--ease)}
+.stepper button{width:40px;height:44px;border:none;background:transparent;font-size:20px;font-weight:800}
+.stepper span{min-width:18px;text-align:center;font-size:16px;font-weight:800}
+.veg{width:14px;height:14px;border:1.5px solid #4CB874;border-radius:3px;display:inline-flex;align-items:center;justify-content:center}
+.veg i{width:6px;height:6px;border-radius:3px;background:#4CB874;display:block}
+
+/* eco */
+.product{display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
+.photo{height:auto;aspect-ratio:7/5;margin:10px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#244232,#16251C);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#A8C9B0;font-size:13px;font-weight:700;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* floating bar */
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(448px,calc(100% - 32px));height:70px;padding:0 8px 0 22px;border-radius:35px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:10;animation:slideUp .4s var(--ease) both}
+.bar .c{font-size:13px;font-weight:700}
+.bar .t{font-size:20px;font-weight:800;display:inline-block}
+.bar .t.bump{animation:pop .3s var(--ease)}
+.bar a{height:54px;padding:0 22px;border-radius:27px;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--text)}
+
+/* vr */
+.ride{text-align:left;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));width:100%;transition:border-color .2s,transform .15s}
+.ride:active{transform:scale(.985)}
+.ride[aria-pressed="true"]{background:#2D1D37}
+.ride[disabled]{opacity:.5;cursor:not-allowed}
+.ride .n{font-family:var(--serif);font-size:21px;font-weight:600}
+.ride .th{font-size:13px;color:var(--muted)}
+.pill{font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;background:#2E2036;color:#E6D6C6;white-space:nowrap}
+.radio{flex:none;width:24px;height:24px;border-radius:12px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+.radio i{width:12px;height:12px;border-radius:6px;display:block;animation:pop .25s}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:312px;overflow-y:auto;padding:2px;scrollbar-width:thin}
+.slot{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;transition:transform .12s}
+.slot:active{transform:scale(.94)}
+.slot[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink);font-weight:800}
+.slot[disabled]{background:transparent;border-style:dashed;color:#7E6A5C;text-decoration:line-through;cursor:not-allowed}
+
+/* forms */
+.field label,.lbl{font-size:14px;font-weight:700;color:#E6D6C6}
+.input{height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-size:16px;width:100%}
+textarea.input{height:auto;min-height:80px;padding:12px 16px;resize:vertical}
+.input::placeholder{color:#8F7B6B}
+.phone{display:flex;align-items:center;height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--card);overflow:hidden}
+.phone span{padding:0 12px 0 16px;font-size:16px;font-weight:700;color:var(--muted);border-right:1px solid var(--line2)}
+.phone input{flex:1;min-width:0;height:50px;padding:0 14px;border:none;background:transparent;font-size:16px}
+.phone input:focus{outline:none}
+.phone:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.hint{font-size:13px;margin:0 2px}
+.cta{position:relative;overflow:hidden;height:60px;border-radius:30px;border:none;font-size:17px;font-weight:800;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;transition:transform .12s,filter .2s}
+.cta:active{transform:scale(.98)}
+.cta[disabled]{background:#3A2A30 !important;color:var(--faint) !important;cursor:not-allowed}
+.cta.loading{color:transparent !important}
+.cta.loading::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid rgba(0,0,0,.25);border-top-color:rgba(0,0,0,.75);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ghost{min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;background:none;border:none}
+
+/* cart */
+.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #33223A}
+.mini{flex:none;height:40px;border-radius:20px;border:1px solid var(--line2);display:flex;align-items:center}
+.mini button{width:40px;height:40px;border:none;background:transparent;color:var(--gold);font-size:18px;font-weight:800}
+
+/* tracking */
+.check{width:88px;height:88px;border-radius:44px;display:flex;align-items:center;justify-content:center;animation:pop .5s var(--ease)}
+.track{display:flex;flex-direction:column;gap:0;padding:18px;border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
+.tstep{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:18px}
+.tstep:last-child{padding-bottom:0}
+.tstep::before{content:"";position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:var(--line2)}
+.tstep:last-child::before{display:none}
+.tstep.done::before{background:var(--sc)}
+.tdot{flex:none;width:28px;height:28px;border-radius:14px;border:2px solid var(--line2);background:var(--bg2);display:flex;align-items:center;justify-content:center;z-index:1;transition:all .3s}
+.tstep.done .tdot{background:var(--sc);border-color:var(--sc)}
+.tstep.now .tdot{border-color:var(--sc);box-shadow:0 0 0 6px color-mix(in srgb, var(--sc) 22%, transparent)}
+.tstep.now .tdot i{width:10px;height:10px;border-radius:5px;background:var(--sc);display:block;animation:pulse 1.4s infinite}
+.tstep .tt{font-size:16px;font-weight:800}
+.tstep .ts{font-size:13px;color:var(--muted)}
+.tstep:not(.done):not(.now) .tt{color:var(--faint)}
+.ready{padding:18px;border-radius:20px;background:linear-gradient(135deg,#2B4A33,#1A2A20);border:1px solid #3E6B4C;display:flex;gap:14px;align-items:center;animation:pop .5s var(--ease)}
+.step{display:flex;gap:12px;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.step b{width:24px;height:24px;border-radius:12px;background:var(--card);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text);letter-spacing:0}
+.note{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;background:#1A2A20;border:1px solid #2E4A38;font-size:14px;color:#CFE8D6}
+.foot{text-align:center;font-size:13px;color:var(--muted)}
+.skel{height:76px;border-radius:18px;background:linear-gradient(90deg,var(--card) 0%,var(--card2) 50%,var(--card) 100%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+
+/* toast */
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:50;max-width:calc(100% - 32px);padding:12px 18px;border-radius:16px;background:#F7EBD8;color:#1A0F12;font-size:14px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .35s var(--ease)}
+#toast.show{transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+
+/* team */
+.team-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.team-head .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.team-head h2{margin:0;font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.1}
+.av{display:block;border-radius:50%;object-fit:cover;background:#3A2640;flex:none}
+.ring{padding:3px;border-radius:50%;background:linear-gradient(140deg,#F2C14E,#C2622F);flex:none;display:block}
+.ring .av{border:3px solid var(--card)}
+.role{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.mentor{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:linear-gradient(100deg,#2D1B22,var(--card));border:1px solid #5A3A2A}
+.mentor .n{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+.leads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 10px 16px;border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
+.lead .n{font-size:16px;font-weight:800;line-height:1.2}
+.crew{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 8px;padding:18px 8px;border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
+.mate{width:calc((100% - 16px)/3);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.mate .n{font-size:14px;font-weight:800;line-height:1.2}
+.mate .r{font-size:12px;line-height:1.3;color:var(--muted)}
+.squad{padding:16px;border-radius:20px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.squad-top{display:flex;align-items:center;gap:14px}
+.stack-av{display:flex;flex:none}
+.stack-av .av{width:54px;height:54px;border:3px solid var(--card)}
+.stack-av .av + .av{margin-left:-16px}
+.squad .t{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.15}
+.squad ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #33223A;display:flex;flex-direction:column;gap:8px}
+.squad li{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.squad li b{font-weight:800}
+.squad li span{color:var(--muted);text-align:right}
+
+/* admin */
+.tabs{display:flex;gap:6px;padding:5px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:44px;padding:0 14px;border:none;border-radius:13px;background:transparent;font-size:14px;font-weight:800;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--gold);color:var(--gold-ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{padding:14px;border-radius:16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
+.stat .v{font-size:24px;font-weight:800;line-height:1.1}
+.stat .k{font-size:12px;font-weight:700;color:var(--muted)}
+.ocards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.ocard{padding:16px;border-radius:18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;animation:rise .4s var(--ease)}
+.ocard.fresh{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,168,59,.18)}
+.ocard .no{font-family:var(--serif);font-size:26px;font-weight:700}
+.status{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:10px;white-space:nowrap}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{border:none;background:var(--gold);color:var(--gold-ink)}
+.btn.ok{border:none;background:var(--green);color:var(--green-ink)}
+.btn.bad{color:var(--red);border-color:#5A2A30}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line2);background:transparent;font-size:13px;font-weight:800;color:var(--muted)}
+.filter button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;padding:14px;border-radius:16px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
+.ed .full{grid-column:1/-1}
+.ed .input{height:46px;font-size:15px}
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:#4A3352;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#F7EBD8;transition:transform .2s var(--ease)}
+.switch input:checked{background:var(--green)}
+.switch input:checked::after{transform:translateX(18px)}
+.sched{display:flex;flex-direction:column;gap:8px}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.srow .tm{width:78px;flex:none;font-weight:800}
+.demo{font-size:12px;font-weight:800;padding:6px 10px;border-radius:10px;background:#2E2215;color:var(--gold2);border:1px solid #5A4220}
+/* drawer menu */
+.scrim{position:fixed;inset:0;background:rgba(5,2,8,.62);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+#drawer.open .scrim{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(330px,86vw);background:#1B1021;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .32s var(--ease);z-index:61;display:flex;flex-direction:column;gap:4px;padding:18px 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;visibility:hidden}
+#drawer.open .panel{transform:none;visibility:visible}
+.nav a{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 10px;border-radius:14px;text-decoration:none;font-size:16px;font-weight:700}
+.nav a:hover,.nav a[aria-current="page"]{background:var(--card)}
+.nav .ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.nav .cnt{margin-left:auto;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--gold);color:var(--gold-ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.navsep{height:1px;background:var(--line);margin:8px 6px}
+
+/* feedback */
+.stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.star{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:8px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:800;color:var(--muted);transition:transform .12s,border-color .2s,background .2s}
+.star:active{transform:scale(.94)}
+.star svg{transition:transform .25s var(--ease)}
+.star.lit svg path{fill:#F2C14E;stroke:#F2C14E}
+.star[aria-pressed="true"]{border-color:var(--gold);background:#2E2215;color:var(--gold2)}
+.star[aria-pressed="true"] svg{transform:scale(1.15)}
+.tagbtn{min-height:42px;padding:0 15px;border-radius:21px;border:1px solid var(--line2);background:transparent;font-size:14px;font-weight:700;color:var(--muted)}
+.tagbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.fcard{padding:18px;border-radius:22px;background:linear-gradient(180deg,#2B1A2E,var(--card));border:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+/* photo tiles */
+.ph{position:relative;flex:none;overflow:hidden;background:#2A1A33}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease)}
+.ph .fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.ph.err img{display:none}.ph.err .fb{display:flex}
+.ph .fb .tile{width:100% !important;height:100% !important;border-radius:0 !important}
+.row .ph{width:68px;height:68px;border-radius:16px}
+.ride .ph{width:84px;height:84px;border-radius:18px;border:2px solid var(--rc)}
+.ride .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb, var(--rc) 45%, transparent));pointer-events:none}
+.ride[aria-pressed="true"] .ph img{transform:scale(1.08)}
+.ph.tint-manor::before{content:"";position:absolute;inset:0;background:rgba(160,20,30,.35);mix-blend-mode:multiply;z-index:1;pointer-events:none}
+/* order type */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));text-align:left;min-height:118px;transition:border-color .2s,transform .12s}
+.mode:active{transform:scale(.97)}
+.mode[aria-pressed="true"]{border-color:var(--gold);background:#2E2215}
+.mode .mt{font-size:16px;font-weight:800}
+.mode .md{font-size:12.5px;color:var(--muted);line-height:1.35}
+.where{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:12px;background:#2E2215;border:1px solid #5A4220;font-size:14px;color:#F6DDB3}
+/* section intro */
+#intro{position:fixed;inset:0;z-index:80;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .16s}
+#intro.show{opacity:1;pointer-events:auto}
+#intro.out{opacity:0;transition:opacity .32s}
+.intro-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;animation:introPop .6s var(--ease) both}
+@keyframes introPop{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.07)}100%{transform:scale(1)}}
+.intro-ico{width:116px;height:116px;border-radius:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px var(--g)}
+.intro-c .t{font-family:var(--serif);font-size:36px;font-weight:600;line-height:1.1}
+.intro-c .s{font-size:15px;color:var(--muted);font-weight:600}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2px solid #9DB2FF;opacity:0;animation:warp .95s ease-out forwards}
+@keyframes warp{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(5)}}
+.scan{position:absolute;left:0;right:0;height:3px;top:-4%;background:linear-gradient(90deg,transparent,#B9C8FF,transparent);box-shadow:0 0 18px #9DB2FF;animation:scan .85s linear forwards}
+@keyframes scan{to{top:104%}}
+.steam{position:absolute;left:50%;top:50%;width:7px;height:50px;border-radius:4px;background:linear-gradient(rgba(255,230,174,0),rgba(255,230,174,.75),rgba(255,230,174,0));opacity:0;animation:steam 1s ease-out forwards}
+@keyframes steam{0%{opacity:0;transform:translate(var(--x),-50px) scaleY(.5)}35%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) + 10px),-170px) scaleY(1.3)}}
+.ember{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#F2C14E;box-shadow:0 0 8px #F2A83B;animation:ember 1.05s ease-out forwards}
+@keyframes ember{to{transform:translate(var(--dx),-105vh);opacity:0}}
+.leafp{position:absolute;top:-40px;animation:fall 1.15s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+
+/* pay QR */
+.paycard{padding:18px;border-radius:22px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.qrimg{width:min(240px,70vw);border-radius:16px;background:#fff;padding:6px;display:block}
+.or{display:flex;align-items:center;gap:12px;width:100%;color:var(--faint);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.qrmodal{position:fixed;inset:0;z-index:70;background:rgba(5,2,8,.82);display:grid;place-items:center;padding:20px;animation:rise .25s var(--ease)}
+.qrmodal .box{background:#fff;color:#1A0F12;border-radius:24px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:380px;width:100%}
+.qrmodal img{width:100%;max-width:340px;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<div id="bar"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="drawer"></div>
+<div id="intro" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   SETTINGS — the only part Mayur needs to edit.
+   Prices, menu, UPI ID, VR timings etc. are edited live
+   from the dashboard (open the site with #admin at the end).
+   ========================================================= */
+const CONFIG = {
+  // Paste the Firebase web config here to go live (see setup steps).
+  // While this is null the site runs in DEMO MODE: everything works,
+  // but orders are only saved on the phone/laptop they were placed on.
+  firebase: {
+    apiKey: "AIzaSyBSTz-Uai6M135GAZo9aDAkHDqSCzWyP2c",
+    authDomain: "diya-delights.firebaseapp.com",
+    projectId: "diya-delights",
+    storageBucket: "diya-delights.firebasestorage.app",
+    messagingSenderId: "368164185259",
+    appId: "1:368164185259:web:a2436414dc0df2407d43ee"
+  },
+  /* example:
+  firebase: {
+    apiKey: "AIza...",
+    authDomain: "diya-delights.firebaseapp.com",
+    projectId: "diya-delights",
+    appId: "1:123:web:abc"
+  },
+  */
+  demoPin: '2580',                 // dashboard PIN in demo mode only
+  callmebotApiKey: '',             // optional: auto WhatsApp alert to Mayur
+  firebaseVersion: '10.12.2'
+};
+
+const DEFAULT_SETTINGS = {
+  shopName: 'Diya Delights',
+  festName: '[Fest name]',
+  sellerWhatsApp: '919373875400',
+  upiId: '645pankajnagre@ybl',
+  payeeName: 'Pankaj Narsing Nagare',
+  instagram: 'diya_delight_',
+  vrStart: '08:00',
+  vrEnd: '16:00',
+  vrGap: 10,
+  open: true,
+  notice: '',
+  delivery: true,
+  deliveryFee: 0
+};
+
+const DEFAULT_ITEMS = [
+  { id:'sandwich',  section:'food', group:'Bites',   name:'Veg Cheese Sandwich', desc:'Grilled and loaded with cheese', price:70, sort:1, photo:'@@MENU:sandwich@@' },
+  { id:'panipuri',  section:'food', group:'Bites',   name:'Pani Puri',           desc:'Crispy puris, tangy spicy pani', price:30, sort:2, photo:'@@MENU:panipuri@@' },
+  { id:'pineapple', section:'food', group:'Mojitos', name:'Pineapple Mojito',    desc:'Sweet and tropical',       price:40, sort:4, tint:'#F2C14E', photo:'@@MENU:pineapple@@' },
+  { id:'lichi',     section:'food', group:'Mojitos', name:'Lichi Mojito',        desc:'Light and floral',         price:40, sort:5, tint:'#F29BB8', photo:'@@MENU:lichi@@' },
+  { id:'kalakhatta',section:'food', group:'Mojitos', name:'Kala Khatta Mojito',  desc:'Tangy desi classic',       price:40, sort:6, tint:'#B79BFF', photo:'@@MENU:kalakhatta@@' },
+  { id:'scrub',     section:'eco',  group:'', name:'Earth Essence Scrub',    desc:'Handmade natural scrub for soft, fresh skin.',             price:70, sort:7, photo:'@@MENU:scrub@@' },
+  { id:'candle',    section:'eco',  group:'', name:'Earth Essence Candle',   desc:'Handmade candle with real pressed flowers.', price:60, sort:8, photo:'@@MENU:candle@@' },
+  { id:'abyss',  section:'vr', group:'', name:'Abyss Dive',       desc:'Sink into the deep sea with whales, reefs and glowing jellyfish.', mins:2, price:50,  sort:9,  tint:'#6FD3E6', icon:'wave', photo:'@@MENU:abyss@@' },
+  { id:'manor',  section:'vr', group:'', name:'Blood Moon Manor', desc:'A vampire’s mansion after midnight. Not for the faint-hearted.',   mins:4, price:100, sort:10, tint:'#FF7A7A', icon:'moon', photo:'@@MENU:manor@@' },
+  { id:'raptor', section:'vr', group:'', name:'Raptor Valley',    desc:'Ride through a prehistoric jungle, face to face with dinosaurs.',  mins:7, price:200, sort:11, tint:'#9BDB6A', icon:'claw', photo:'@@MENU:raptor@@' }
+];
+
+const TEAM = {
+  mentor: { name:'Gayatri Nikalje', role:'Mentor', photo:'gayatri' },
+  leads: [
+    { name:'Siddhi More',   role:'Team Leader', photo:'siddhi' },
+    { name:'Aditya Mhaske', role:'Vice Leader', photo:'aditya' }
+  ],
+  crew: [
+    { name:'Mayur Narsale', role:'Website & Social Media', photo:'mayur' },
+    { name:'Sumedh',        role:'Video Editor',           photo:'sumedh' },
+    { name:'Prachi Pande',  role:'Finance',                photo:'prachi' },
+    { name:'Pankaj Nagre',  role:'Assistant & Marketing',  photo:'pankaj' },
+    { name:'Sakshi',        role:'Pitcher',                photo:'sakshi' },
+    { name:'Vaibhavi',      role:'Decorator',              photo:'vaibhavi' }
+  ],
+  squads: [
+    { title:'Food & Drinks crew', color:'#F2A83B', members:[
+      { name:'Shrushti', role:'Stall Leader',    photo:'shrushti' },
+      { name:'Shradha',  role:'Stall Handler',   photo:'shradha' },
+      { name:'Akanksha', role:'Food Management', photo:'akanksha' },
+      { name:'Priyanka', role:'Food Making',     photo:'priyanka' } ] },
+    { title:'VR Arena crew', color:'#9DB2FF', members:[
+      { name:'Prathmesh',  role:'Game Stall Handler', photo:'prathmesh' },
+      { name:'Virendra',   role:'Game Stall Handler', photo:'virendra' },
+      { name:'Prithviraj', role:'Game Stall Handler', photo:'prithviraj' } ] },
+    { title:'Eco Products crew', color:'#8DD0A0', members:[
+      { name:'Sneha Pal', role:'Stall Management', photo:'sneha' },
+      { name:'Priya',     role:'Stall Manager',    photo:'priya' } ] }
+  ]
+};
+
+/* ========================================================= */
+
+const PHOTOS = {
+  gayatri:'@@TEAM:gayatri@@',
+  siddhi:'@@TEAM:siddhi@@',
+  aditya:'@@TEAM:aditya@@',
+  mayur:'@@TEAM:mayur@@',
+  prachi:'@@TEAM:prachi@@',
+  pankaj:'@@TEAM:pankaj@@',
+  shrushti:'@@TEAM:shrushti@@',
+  shradha:'@@TEAM:shradha@@',
+  prathmesh:'@@TEAM:prathmesh@@',
+  virendra:'@@TEAM:virendra@@',
+  prithviraj:'@@TEAM:prithviraj@@',
+  sumedh:'@@TEAM:sumedh@@',
+  sneha:'@@TEAM:sneha@@',
+  sakshi:'@@TEAM:sakshi@@',
+  priya:'@@TEAM:priya@@',
+  akanksha:'@@TEAM:akanksha@@',
+  vaibhavi:'@@TEAM:vaibhavi@@',
+  priyanka:'@@TEAM:priyanka@@'
+};
+const PAY_QR = '@@PAYQR@@';
+
+/* ---------------- utilities ---------------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs = (n) => '₹' + Number(n || 0).toLocaleString('en-IN');
+const pad3 = (n) => String(n).padStart(3, '0');
+const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const nowMin = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const toMin = (hhmm) => { const [h,m] = String(hhmm||'0:0').split(':').map(Number); return h*60 + (m||0); };
+const time12 = (min) => { const h = Math.floor(min/60) % 24, m = min % 60; return (((h+11)%12)+1) + ':' + String(m).padStart(2,'0') + (h < 12 ? ' AM' : ' PM'); };
+const ago = (ms) => { const s = Math.max(0, (Date.now() - ms)/1000); if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s/60) + ' min ago'; return new Date(ms).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); };
+const phoneOk = (p) => /^[6-9][0-9]{9}$/.test(p);
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24) + '-' + Math.random().toString(36).slice(2,6);
+const ls = {
+  get(k, d){ try { const v = localStorage.getItem('dd2_'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('dd2_'+k, JSON.stringify(v)); } catch(e){} }
+};
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('load ' + src)); document.head.appendChild(s); }); }
+let audioCtx = null;
+function ding(){
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [880, 1320].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = f; o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+      const t = audioCtx.currentTime + i*0.16;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.35);
+      o.start(t); o.stop(t+0.4);
+    });
+  } catch(e){}
+}
+function sparkBurst(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#fx'), x = c.getContext('2d'), dpr = devicePixelRatio || 1;
+  c.width = innerWidth*dpr; c.height = innerHeight*dpr; x.scale(dpr, dpr);
+  const cols = ['#F2A83B','#F2C14E','#FFE6AE','#9DB2FF','#8DD0A0','#F29BB8','#FF7A7A','#B79BFF'];
+  const W = innerWidth, H = innerHeight, rnd = (a,b) => a + Math.random()*(b-a);
+  const mk = (x, y, vx, vy) => ({ x, y, vx, vy, w:rnd(6,11), h:rnd(9,16), rot:rnd(0,6.3), vr:rnd(-.25,.25), c:cols[Math.random()*cols.length|0], round:Math.random() < .25, wob:rnd(0,6.3) });
+  const ps = [];
+  for (let i = 0; i < 70; i++) ps.push(mk(0, H*0.95, rnd(4,13), rnd(-19,-9)));          // left cannon
+  for (let i = 0; i < 70; i++) ps.push(mk(W, H*0.95, rnd(-13,-4), rnd(-19,-9)));        // right cannon
+  for (let i = 0; i < 80; i++) ps.push(mk(rnd(0,W), rnd(-H*0.6,-10), rnd(-1.5,1.5), rnd(1,4))); // rain from top
+  let f = 0;
+  (function step(){
+    x.clearRect(0,0,W,H);
+    const fade = f > 150 ? Math.max(0, 1 - (f-150)/40) : 1;
+    ps.forEach(p => {
+      p.vy += .32; p.vx *= .985; p.vy = Math.min(p.vy, 6.5); p.wob += .12;
+      p.x += p.vx + Math.sin(p.wob)*.8; p.y += p.vy; p.rot += p.vr;
+      x.save(); x.globalAlpha = fade; x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = p.c;
+      if (p.round){ x.beginPath(); x.arc(0,0,p.w/2,0,7); x.fill(); }
+      else x.fillRect(-p.w/2, -p.h/2 * Math.abs(Math.cos(p.wob)), p.w, p.h * Math.abs(Math.cos(p.wob)) + 1);
+      x.restore();
+    });
+    if (++f < 190) requestAnimationFrame(step); else x.clearRect(0,0,W,H);
+  })();
+}
+
+const INTRO = {
+  food: { bg:'radial-gradient(circle at 50% 46%, #5A3414 0%, #22120E 55%, #140B19 100%)', g:'rgba(242,168,59,.55)', tile:'#3B2414', icon:() => I.bowl('#F2A83B'), t:'Food &amp; <i class="it" style="color:#F2A83B">Drinks</i>', s:'Firing up the stove…' },
+  vr:   { bg:'radial-gradient(circle at 50% 46%, #1E2A5A 0%, #0F1230 55%, #07060F 100%)', g:'rgba(157,178,255,.6)',  tile:'#1E2142', icon:() => I.vr('#9DB2FF'),   t:'VR <i class="it" style="color:#9DB2FF">Arena</i>', s:'Put your headset on…' },
+  eco:  { bg:'radial-gradient(circle at 50% 46%, #1F4A2E 0%, #102016 55%, #0B140E 100%)', g:'rgba(141,208,160,.55)', tile:'#172C20', icon:() => I.leaf('#8DD0A0'), t:'Eco <i class="it" style="color:#8DD0A0">Products</i>', s:'Handmade with love…' }
+};
+function playIntro(kind, href){
+  const T = INTRO[kind];
+  if (!T || matchMedia('(prefers-reduced-motion: reduce)').matches){ location.hash = href; return; }
+  const el = $('#intro');
+  let fx = '';
+  if (kind === 'food') fx = [-34,-10,14,38].map((x,i) => `<span class="steam" style="--x:${x}px;margin-left:-3px;animation-delay:${i*0.09}s"></span>`).join('') + Array.from({length:16}, (_,i) => `<span class="ember" style="left:${5+i*6}%;--dx:${(i%2?1:-1)*(10+i*4)}px;animation-delay:${(i%5)*0.06}s"></span>`).join('');
+  if (kind === 'vr') fx = [0,1,2,3,4].map(i => `<span class="wring" style="animation-delay:${i*0.12}s;border-color:${i%2 ? '#B79BFF' : '#9DB2FF'}"></span>`).join('') + '<span class="scan"></span>';
+  if (kind === 'eco') fx = Array.from({length:14}, (_,i) => `<span class="leafp" style="left:${(i*7.3)%100}%;--dx:${(i%2?1:-1)*(30+i*5)}px;--r:${(i%2?1:-1)*(180+i*20)}deg;animation-delay:${(i%6)*0.05}s">${I.leaf(['#8DD0A0','#5FB37A','#B5E3C1'][i%3]).replace(/26/g, String(18 + (i%4)*5))}</span>`).join('');
+  el.style.background = T.bg;
+  el.innerHTML = `<div class="fx">${fx}</div><div class="intro-c"><span class="intro-ico" style="background:${T.tile};--g:${T.g}">${T.icon().replace(/26/g,'62')}</span><p class="t">${T.t}</p><p class="s">${T.s}</p></div>`;
+  el.classList.remove('out'); void el.offsetWidth; el.classList.add('show');
+  setTimeout(() => { location.hash = href; }, 680);
+  setTimeout(() => { el.classList.add('out'); }, 820);
+  setTimeout(() => { el.classList.remove('show','out'); el.innerHTML = ''; el.style.background = ''; }, 1180);
+}
+
+/* =========================================================
+   DATA LAYER — Firebase when configured, local demo otherwise.
+   ========================================================= */
+const DB = {};
+
+function makeLocalDB(){
+  const KEY = 'dd7_db';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ return null; } };
+  let mem = load() || { items: DEFAULT_ITEMS, settings: DEFAULT_SETTINGS, orders: {}, slots: {}, counter: 0 };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch(e){} emit(); };
+  const subs = new Set();
+  const emit = () => subs.forEach(fn => fn());
+  addEventListener('storage', (e) => { if (e.key === KEY){ mem = load() || mem; emit(); } });
+  const sub = (fn) => { subs.add(fn); fn(); return () => subs.delete(fn); };
+  let authed = sessionStorage.getItem('dd2_admin') === '1';
+  const authSubs = new Set();
+  return {
+    demo: true,
+    watchItems: (cb) => sub(() => cb(mem.items.slice())),
+    watchSettings: (cb) => sub(() => cb({ ...DEFAULT_SETTINGS, ...mem.settings })),
+    watchSlots: (date, cb) => sub(() => cb(Object.values(mem.slots).filter(s => s.date === date))),
+    watchOrder: (id, cb) => sub(() => cb(mem.orders[id] || null)),
+    async placeOrder(o){
+      await new Promise(r => setTimeout(r, 350));
+      if (o.kind === 'vr'){
+        const sid = o.date + '_' + o.ride + '_' + o.slotMin;
+        if (mem.slots[sid]) throw new Error('taken');
+        mem.slots[sid] = { id: sid, date: o.date, ride: o.ride, slotMin: o.slotMin };
+        o.slotId = sid;
+      }
+      mem.counter += 1;
+      const id = Math.random().toString(36).slice(2, 12);
+      mem.orders[id] = { ...o, id, no: mem.counter, createdAt: Date.now(), status: 'new' };
+      save();
+      return { id, no: mem.counter };
+    },
+    // admin
+    onAuth(cb){ authSubs.add(cb); cb(authed ? { email: 'demo' } : null); },
+    async signIn(_, pin){ if (pin !== CONFIG.demoPin) throw new Error('Wrong PIN'); authed = true; sessionStorage.setItem('dd2_admin','1'); authSubs.forEach(f => f({email:'demo'})); },
+    async signOut(){ authed = false; sessionStorage.removeItem('dd2_admin'); authSubs.forEach(f => f(null)); },
+    watchOrders: (cb) => sub(() => cb(Object.values(mem.orders).sort((a,b) => b.createdAt - a.createdAt))),
+    async updateOrder(id, patch){ if (mem.orders[id]) { Object.assign(mem.orders[id], patch); save(); } },
+    async cancelOrder(o){ if (o.slotId) delete mem.slots[o.slotId]; if (mem.orders[o.id]) mem.orders[o.id].status = 'cancelled'; save(); },
+    async saveItem(it){ const i = mem.items.findIndex(x => x.id === it.id); if (i >= 0) mem.items[i] = it; else mem.items.push(it); save(); },
+    async deleteItem(id){ mem.items = mem.items.filter(x => x.id !== id); save(); },
+    async saveSettings(s){ mem.settings = { ...mem.settings, ...s }; save(); },
+    async seed(){ mem.items = DEFAULT_ITEMS.slice(); save(); },
+    async addFeedback(f){ await new Promise(r => setTimeout(r, 300)); mem.feedback = mem.feedback || []; mem.feedback.unshift({ ...f, id: Math.random().toString(36).slice(2,10), createdAt: Date.now() }); save(); },
+    watchFeedback: (cb) => sub(() => cb((mem.feedback || []).slice())),
+    async resetDemo(){ mem = { items: DEFAULT_ITEMS, settings: DEFAULT_SETTINGS, orders: {}, slots: {}, counter: 0, feedback: [] }; save(); }
+  };
+}
+
+async function makeFirebaseDB(){
+  const v = CONFIG.firebaseVersion;
+  await loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);
+  await Promise.all([
+    loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`),
+    loadScript(`https://www.gstatic.com/firebasejs/${v}/firebase-auth-compat.js`)
+  ]);
+  const app = firebase.initializeApp(CONFIG.firebase);
+  const db = firebase.firestore(), auth = firebase.auth();
+  const FV = firebase.firestore.FieldValue;
+  const docs = (snap) => snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  const ms = (o) => o && o.createdAt && o.createdAt.toMillis ? o.createdAt.toMillis() : (o && o.clientTime) || Date.now();
+  return {
+    demo: false,
+    watchItems: (cb) => db.collection('items').onSnapshot(s => cb(s.empty ? DEFAULT_ITEMS.slice() : docs(s)), e => { console.warn(e); cb(DEFAULT_ITEMS.slice()); }),
+    watchSettings: (cb) => db.collection('settings').doc('main').onSnapshot(d => cb({ ...DEFAULT_SETTINGS, ...(d.exists ? d.data() : {}) }), e => { console.warn(e); cb({...DEFAULT_SETTINGS}); }),
+    watchSlots: (date, cb) => db.collection('slots').where('date','==',date).onSnapshot(s => cb(docs(s)), e => console.warn(e)),
+    watchOrder: (id, cb) => db.collection('orders').doc(id).onSnapshot(d => cb(d.exists ? { id: d.id, ...d.data(), createdAt: ms(d.data()) } : null), e => { console.warn(e); cb(null); }),
+    async placeOrder(o){
+      const counterRef = db.collection('counters').doc('orders');
+      const orderRef = db.collection('orders').doc();
+      const slotRef = o.kind === 'vr' ? db.collection('slots').doc(o.date + '_' + o.ride + '_' + o.slotMin) : null;
+      const no = await db.runTransaction(async (tx) => {
+        const c = await tx.get(counterRef);
+        if (slotRef){ const s = await tx.get(slotRef); if (s.exists) throw new Error('taken'); }
+        const n = c.exists ? (c.data().n || 0) + 1 : 1;
+        tx.set(counterRef, { n });
+        if (slotRef){ tx.set(slotRef, { date: o.date, ride: o.ride, slotMin: o.slotMin }); }
+        tx.set(orderRef, { ...o, no: n, status: 'new', slotId: slotRef ? slotRef.id : null, clientTime: Date.now(), createdAt: FV.serverTimestamp() });
+        return n;
+      });
+      return { id: orderRef.id, no };
+    },
+    onAuth(cb){ auth.onAuthStateChanged(u => cb(u ? { email: u.email } : null)); },
+    async signIn(email, pw){ await auth.signInWithEmailAndPassword(email, pw); },
+    async signOut(){ await auth.signOut(); },
+    watchOrders: (cb, onErr) => db.collection('orders').orderBy('clientTime','desc').limit(400).onSnapshot(s => cb(s.docs.map(d => ({ id: d.id, ...d.data(), createdAt: ms(d.data()) }))), e => onErr && onErr(e)),
+    async updateOrder(id, patch){ await db.collection('orders').doc(id).update(patch); },
+    async cancelOrder(o){ const b = db.batch(); b.update(db.collection('orders').doc(o.id), { status: 'cancelled' }); if (o.slotId) b.delete(db.collection('slots').doc(o.slotId)); await b.commit(); },
+    async saveItem(it){ if ((await db.collection('items').limit(1).get()).empty) await this.seed(); const { id, ...rest } = it; await db.collection('items').doc(id).set(rest); },
+    async deleteItem(id){ await db.collection('items').doc(id).delete(); },
+    async saveSettings(s){ await db.collection('settings').doc('main').set(s, { merge: true }); },
+    async seed(){ const b = db.batch(); DEFAULT_ITEMS.forEach(({id, ...r}) => b.set(db.collection('items').doc(id), r)); await b.commit(); },
+    async addFeedback(f){ await db.collection('feedback').add({ ...f, clientTime: Date.now(), createdAt: FV.serverTimestamp() }); },
+    watchFeedback: (cb, onErr) => db.collection('feedback').orderBy('clientTime','desc').limit(300).onSnapshot(s => cb(s.docs.map(d => ({ id: d.id, ...d.data(), createdAt: ms(d.data()) }))), e => onErr && onErr(e))
+  };
+}
+
+/* ---------------- state ---------------- */
+const S = {
+  items: null,                 // null = loading
+  settings: { ...DEFAULT_SETTINGS },
+  slots: [],
+  cart: ls.get('cart', {}),
+  form: Object.assign({ name:'', phone:'', mode:'pickup', place:'', loc:'' }, ls.get('form', {})),
+  vr: { ride: null, slot: null },
+  mine: ls.get('mine', []),    // [{id, no, kind, t}]
+  order: null, orderId: null, orderUnsub: null, lastStatus: null,
+  admin: { user: undefined, tab: 'live', filter: 'active', orders: null, unsub: null, seen: null, sound: true, editing: false, err: '' },
+  busy: false,
+  fb: { rating: 0, tags: [], text: '', name: '', sent: false, busy: false },
+  feedback: null
+};
+const RECENT_MS = 12 * 3600 * 1000;
+const mineStatus = {}; const mineWatch = {};
+const recentMine = () => S.mine.filter(m => Date.now() - m.t < RECENT_MS && mineStatus[m.id] !== 'missing');
+const activeMine = () => recentMine().filter(m => !['done','cancelled'].includes(mineStatus[m.id]));
+function watchMine(){
+  if (!DB.watchOrder) return;
+  S.mine.filter(m => Date.now() - m.t < RECENT_MS).forEach(m => {
+    if (mineWatch[m.id]) return;
+    mineWatch[m.id] = DB.watchOrder(m.id, (o) => {
+      const st = o ? o.status : 'missing';
+      if (mineStatus[m.id] !== st){ mineStatus[m.id] = st; refresh(); }
+    });
+  });
+}
+const saveLocal = () => { ls.set('cart', S.cart); ls.set('form', S.form); ls.set('mine', S.mine.slice(0, 20)); };
+const itemsOf = (sec) => (S.items || []).filter(i => i.section === sec).sort((a,b) => (a.sort||0) - (b.sort||0));
+const byId = (id) => (S.items || []).find(i => i.id === id);
+const cartLines = () => Object.entries(S.cart).map(([id,q]) => { const it = byId(id); return it && q > 0 && !it.soldOut ? { ...it, qty:q, line:q*it.price } : null; }).filter(Boolean);
+const cartCount = () => cartLines().reduce((a,l)=>a+l.qty,0);
+const itemsTotal = () => cartLines().reduce((a,l)=>a+l.line,0);
+const isDelivery = () => S.settings.delivery !== false && S.form.mode === 'delivery';
+const deliveryFee = () => isDelivery() ? Math.max(0, Number(S.settings.deliveryFee) || 0) : 0;
+const cartTotal = () => itemsTotal() + (itemsTotal() ? deliveryFee() : 0);
+const igHandle = () => String(S.settings.instagram || '').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[/?#].*$/,'').replace(/^@/,'').trim();
+const igUrl = () => 'https://www.instagram.com/' + encodeURIComponent(igHandle()) + '/';
+const upiReady = () => S.settings.upiId && !String(S.settings.upiId).includes('[');
+const upiLink = (amt, note) => 'upi://pay?pa=' + String(S.settings.upiId).trim().replace(/[^a-zA-Z0-9.@_-]/g,'') + '&pn=' + encodeURIComponent(S.settings.payeeName || S.settings.shopName) + '&am=' + amt + '&cu=INR&tn=' + encodeURIComponent(note);
+const waLink = (num, msg) => 'https://wa.me/' + String(num).replace(/\D/g,'') + '?text=' + encodeURIComponent(msg);
+function slotList(){
+  const a = toMin(S.settings.vrStart), b = toMin(S.settings.vrEnd), g = Math.max(2, Number(S.settings.vrGap) || 10), out = [];
+  for (let t = a; t < b; t += g) out.push(t);
+  return out;
+}
+function notifySeller(msg){
+  if (!CONFIG.callmebotApiKey) return false;
+  const url = 'https://api.callmebot.com/whatsapp.php?phone=%2B' + String(S.settings.sellerWhatsApp).replace(/\D/g,'') + '&text=' + encodeURIComponent(msg) + '&apikey=' + encodeURIComponent(CONFIG.callmebotApiKey);
+  try { fetch(url, { mode:'no-cors' }).catch(()=>{}); } catch(e){}
+  return true;
+}
+function orderMessage(o){
+  const head = (o.kind === 'vr' ? '🥽 ' : '🪔 ') + S.settings.shopName + ' – ' + (o.kind === 'vr' ? 'VR booking' : 'New order') + ' #' + pad3(o.no);
+  const body = o.kind === 'vr'
+    ? 'Ride: ' + o.rideName + ' (' + o.mins + ' min)\nTime: ' + time12(o.slotMin)
+    : o.items.map(l => l.qty + ' × ' + l.name + ' – ₹' + l.qty*l.price).join('\n');
+  const how = o.kind === 'vr' ? '' : (o.mode === 'delivery' ? '\n🛵 DELIVER TO: ' + deliveryText(o) + (o.fee ? ' (+₹' + o.fee + ')' : '') : '\n🏪 Pick up at stall');
+  return head + '\n' + body + how + '\nTotal: ₹' + o.total + '\nName: ' + o.name + '\nPhone: ' + o.phone + '\nTrack: ' + location.origin + location.pathname + '#track/' + o.id;
+}
+
+/* ---------------- icons & art ---------------- */
+const I = {
+  back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>',
+  arrow:(c)=>`<svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`,
+  bowl:(c)=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M8 8c0-1.5 1-1.5 1-3"/><path d="M12 8c0-1.5 1-1.5 1-3"/><path d="M16 8c0-1.5 1-1.5 1-3"/></svg>`,
+  glass:(c)=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-2 16H7Z"/><path d="M6 9h12"/><path d="M14 2l-2 9"/><circle cx="10" cy="14" r="1"/><circle cx="13.5" cy="16.5" r="1"/></svg>`,
+  vr:(c)=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-2.5h-2L9 17H5a2 2 0 0 1-2-2Z"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></svg>`,
+  leaf:(c)=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg>`,
+  wave:(c)=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><circle cx="18" cy="20" r="1"/></svg>`,
+  moon:(c)=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M4 21h16"/></svg>`,
+  claw:(c)=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3 0-4.5-2-4.5-4.2C7.5 13.6 9.6 11 12 11s4.5 2.6 4.5 5.8C16.5 19 15 21 12 21Z"/><path d="M8.5 10 6 5"/><path d="M12 9V3"/><path d="m15.5 10 2.5-5"/></svg>`,
+  photo:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8DD0A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+  insta:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2A83B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#F2A83B"/></svg>',
+  out:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2A83B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>',
+  tick:(c,s=42)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
+  pay:(c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`,
+  chat:(c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg>`,
+  bag:(c)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>`,
+  receipt:(c)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9 8h6"/><path d="M9 12h6"/></svg>`,
+  bell:(c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z"/><path d="M10 21h4"/></svg>`,
+  menu:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7EBD8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>',
+  close:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7EBD8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>',
+  home:(c)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>`,
+  people:(c)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.4 2 5 5.4"/></svg>`,
+  star:(c,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/></svg>`,
+  lock:(c)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
+  pin:(c,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+  scooter:(c,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7"/><path d="M14 6h3l2.5 8.5"/><path d="M3.5 14.5 6 9h5l1.5 5.5"/></svg>`,
+  store:(c,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11Z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>`,
+  info:(c)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></svg>`
+};
+const DIYA = `<div class="diya" aria-hidden="true">
+<svg viewBox="0 0 200 180">
+<defs>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F2A83B" stop-opacity=".6"/><stop offset="55%" stop-color="#F2A83B" stop-opacity=".14"/><stop offset="100%" stop-color="#F2A83B" stop-opacity="0"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD27A"/><stop offset="100%" stop-color="#F08A2B"/></linearGradient>
+<linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D4733A"/><stop offset="100%" stop-color="#9C4521"/></linearGradient>
+</defs>
+<circle class="halo" cx="100" cy="66" r="80" fill="url(#halo)"/>
+<path class="flame" d="M100 18 C116 46 126 70 100 106 C74 70 84 46 100 18 Z" fill="url(#fl)"/>
+<path class="flame2" d="M100 56 C108 71 111 85 100 104 C89 85 92 71 100 56 Z" fill="#FFF1C9"/>
+<rect x="98" y="101" width="4" height="12" rx="2" fill="#3A2214"/>
+<path d="M30 112 Q100 182 170 112 Z" fill="url(#bowl)"/>
+<ellipse cx="100" cy="112" rx="70" ry="11" fill="#8E3E1F"/>
+<ellipse cx="100" cy="110" rx="59" ry="6.5" fill="#5B2412"/>
+<g fill="#F2C14E"><circle cx="68" cy="133" r="3.6"/><circle cx="84" cy="139" r="3.6"/><circle cx="100" cy="141" r="3.6"/><circle cx="116" cy="139" r="3.6"/><circle cx="132" cy="133" r="3.6"/></g>
+<ellipse cx="100" cy="152" rx="26" ry="5" fill="#7A3418"/>
+</svg>
+${Array.from({length:9}, (_,i) => `<span class="spark" style="left:${44+i*6}%;--dx:${(i%2?1:-1)*(8+i*3)}px;animation-delay:${(i*0.45).toFixed(2)}s;animation-duration:${3.2+(i%3)*0.7}s"></span>`).join('')}
+</div>`;
+
+/* ---------------- shared pieces ---------------- */
+const menuBtn = () => `<button class="iconbtn badge" data-menu aria-label="Open menu" aria-expanded="${!!S.drawer}" aria-controls="drawer">${I.menu}${activeMine().length ? `<i>${activeMine().length}</i>` : ''}</button>`;
+const topbar = () => `<div class="top">
+  <button class="iconbtn" data-back aria-label="Go back">${I.back}</button>
+  <a class="brand" href="#">Diya <span>Delights</span></a>
+  ${menuBtn()}</div>`;
+const myOrdersBtn = () => '';
+function renderDrawer(){
+  const r = route().r;
+  const link = (href, key, label, icon, bg, extra='') => `<a href="${href}" ${r === key ? 'aria-current="page"' : ''}><span class="ico" style="background:${bg}">${icon}</span>${label}${extra}</a>`;
+  $('#drawer').innerHTML = `<div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Main menu" ${S.drawer ? '' : 'inert'}>
+    <div class="top" style="margin-bottom:10px"><p class="brand">Diya <span>Delights</span></p><button class="iconbtn" data-close aria-label="Close menu">${I.close}</button></div>
+    <div class="nav stack">
+      ${link('#', 'home', 'Home', I.home('#F7EBD8'), '#2E2036')}
+      ${link('#food', 'food', 'Food &amp; Drinks', I.bowl('#F2A83B').replace(/26/g,'20'), '#3B2414')}
+      ${link('#vr', 'vr', 'VR Arena', I.vr('#9DB2FF').replace(/26/g,'20'), '#1E2142')}
+      ${link('#eco', 'eco', 'Eco Products', I.leaf('#8DD0A0').replace(/26/g,'20'), '#172C20')}
+      <div class="navsep"></div>
+      ${link('#orders', 'orders', 'Track my orders', I.receipt('#F2C14E'), '#2E2215', activeMine().length ? `<span class="cnt">${activeMine().length}</span>` : '')}
+      ${link('#feedback', 'feedback', 'Give feedback', I.star('#F2C14E'), '#2E2215')}
+      ${link('#about', 'about', 'About us &amp; the team', I.people('#F7EBD8'), '#2E2036')}
+      <a href="${igUrl()}" target="_blank" rel="noopener"><span class="ico" style="background:#3B2414">${I.insta.replace(/22/g,'20')}</span>Instagram</a>
+      <div class="navsep"></div>
+      ${link('#admin', 'admin', '<span class="faint">Staff login</span>', I.lock('#A8927F'), 'transparent')}
+    </div>
+  </nav>`;
+  $('#drawer').classList.toggle('open', !!S.drawer);
+}
+function setDrawer(open){
+  S.drawer = open; renderDrawer();
+  document.querySelectorAll('[data-menu]').forEach(b => b.setAttribute('aria-expanded', open));
+  if (open) setTimeout(() => { const a = $('#drawer .nav a'); a && a.focus(); }, 60);
+  else { const b = $('[data-menu]'); b && b.focus({preventScroll:true}); }
+}
+const closedBanner = () => !S.settings.open ? `<div class="notice closed">${I.info('#F6C9C3')}<p><b>We're closed right now.</b> You can look around, but orders and bookings are paused. See you soon!</p></div>` : '';
+const noticeBanner = () => S.settings.notice ? `<div class="notice">${I.info('#F6DDB3')}<p>${esc(S.settings.notice)}</p></div>` : '';
+
+const phImg = (src, alt, fallback, cls='') => `<span class="ph ${cls}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err')"><span class="fb">${fallback}</span></span>`;
+function itemRow(it, accent, ink){
+  const q = S.cart[it.id] || 0;
+  const tile = it.tint
+    ? `<span class="tile" style="background:color-mix(in srgb, ${it.tint} 18%, #1A1020)">${I.glass(it.tint)}</span>`
+    : `<span class="tile" style="background:#3B2414">${I.bowl('#F2A83B')}</span>`;
+  return `<div class="row ${q ? 'in' : ''} ${it.soldOut ? 'out' : ''}">${it.photo ? phImg(it.photo, it.name, tile) : tile}
+    <div class="stack" style="flex:1;min-width:0;gap:2px">
+      <p class="name">${esc(it.name)}</p><p class="desc">${esc(it.desc)}</p>
+      <p class="price" style="color:${accent}">${rs(it.price)}</p>
+    </div>${it.soldOut ? '<span class="soldout">Sold out</span>' : control(it, q, accent, ink)}</div>`;
+}
+function control(it, q, accent, ink){
+  if (!S.settings.open) return '';
+  if (!q) return `<button class="add" style="color:${accent}" data-qty="${it.id}" data-d="1" aria-label="Add ${esc(it.name)}">Add</button>`;
+  return `<div class="stepper" style="background:${accent};color:${ink}">
+    <button data-qty="${it.id}" data-d="-1" aria-label="Remove one ${esc(it.name)}" style="color:${ink}">−</button>
+    <span aria-label="${q} in cart">${q}</span>
+    <button data-qty="${it.id}" data-d="1" aria-label="Add one more ${esc(it.name)}" style="color:${ink}">+</button></div>`;
+}
+function detailsForm(accentVar){
+  return `<div class="stack g14">
+    <h2 class="label" style="color:${accentVar}">Your details</h2>
+    <div class="stack g8 field"><label for="f-name">Name</label>
+      <input class="input" id="f-name" type="text" autocomplete="name" placeholder="e.g. Rudra" value="${esc(S.form.name)}"></div>
+    <div class="stack g8 field"><label for="f-phone">WhatsApp number</label>
+      <div class="phone"><span>+91</span><input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number" value="${esc(S.form.phone)}"></div>
+      <p class="hint" id="f-hint"></p></div></div>`;
+}
+const skeleton = (n=3) => Array.from({length:n}, () => '<div class="skel"></div>').join('');
+
+/* team */
+const av = (p, size) => `<img class="av" src="${PHOTOS[p.photo] || ''}" alt="${esc(p.name)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px" loading="lazy" decoding="async">`;
+const sameRole = (s) => s.members.every(p => p.role === s.members[0].role);
+function teamSection(){
+  const m = TEAM.mentor;
+  return `<section id="team" class="stack g14" aria-labelledby="team-h" style="padding-top:8px;scroll-margin-top:16px">
+    <div class="team-head"><p class="k">The people behind the diya</p><h2 id="team-h">Meet the <span class="it gold">team</span></h2></div>
+    <div class="mentor"><span class="ring">${av(m, 68)}</span>
+      <div class="stack g4"><span class="role gold">${esc(m.role)}</span><span class="n">${esc(m.name)}</span></div></div>
+    <div class="leads">${TEAM.leads.map(p => `<div class="lead"><span class="ring">${av(p, 78)}</span>
+      <div class="stack g4"><span class="n">${esc(p.name)}</span><span class="role gold">${esc(p.role)}</span></div></div>`).join('')}</div>
+    <div class="crew">${TEAM.crew.map(p => `<div class="mate">${av(p, 64)}<span class="n">${esc(p.name)}</span><span class="r">${esc(p.role)}</span></div>`).join('')}</div>
+    ${TEAM.squads.map(s => `<div class="squad">
+      <div class="squad-top"><div class="stack-av">${s.members.map(p => av(p, 54)).join('')}</div>
+        <div class="stack" style="gap:3px;min-width:0"><span class="t">${esc(s.title)}</span><span style="font-size:13px;color:${s.color};font-weight:800">${sameRole(s) ? esc(s.members[0].role) + 's' : s.members.length + ' people'}</span></div></div>
+      ${sameRole(s)
+        ? `<p style="padding-top:12px;border-top:1px solid #33223A;font-size:14px;font-weight:800">${s.members.map(p => esc(p.name)).join('<span class="faint" style="font-weight:400"> · </span>')}</p>`
+        : `<ul>${s.members.map(p => `<li><b>${esc(p.name)}</b><span>${esc(p.role)}</span></li>`).join('')}</ul>`}</div>`).join('')}
+  </section>`;
+}
+
+/* feedback */
+const RATE_WORDS = ['Bad','Okay','Good','Great','Loved it'];
+const feedbackMessage = () => '⭐ Diya Delights feedback: ' + '★'.repeat(S.fb.rating) + '☆'.repeat(5 - S.fb.rating) + ' (' + RATE_WORDS[S.fb.rating - 1] + ')' + (S.fb.tags.length ? '\nTried: ' + S.fb.tags.join(', ') : '') + (S.fb.text.trim() ? '\n"' + S.fb.text.trim() + '"' : '') + '\n– ' + (S.fb.name.trim() || 'Anonymous');
+const FB_TAGS = ['Food','Mojitos','VR Arena','Eco products','Service'];
+function feedbackSection(){
+  const f = S.fb;
+  const head = `<div class="team-head"><p class="k">Tell us how we did</p><h2 id="fb-h">Rate your <span class="it gold">experience</span></h2></div>`;
+  if (f.sent) return `<section id="feedback" class="stack g14" aria-labelledby="fb-h" style="scroll-margin-top:16px">${head}
+    <div class="fcard" style="align-items:center;text-align:center">
+      <div class="row-c g4">${[1,2,3,4,5].map(n => I.star(n <= f.rating ? '#F2C14E' : '#4A3352', 30).replace('fill="none"', n <= f.rating ? 'fill="#F2C14E"' : 'fill="none"')).join('')}</div>
+      <p class="serif" style="font-size:24px;font-weight:600">Thank you${f.name ? ', ' + esc(f.name.split(' ')[0]) : ''}!</p>
+      <p class="muted">Your feedback goes straight to the Diya Delights team.</p>
+      ${S.fb.auto ? '' : `<a class="cta" href="${waLink(S.settings.sellerWhatsApp, feedbackMessage())}" target="_blank" rel="noopener" style="background:#1A2A20;color:#CFE8D6;border:1px solid #2E4A38">${I.chat('#8DD0A0')} Also send it on WhatsApp</a>`}
+      <button class="ghost gold" data-fb-again>Send another</button></div></section>`;
+  return `<section id="feedback" class="stack g14" aria-labelledby="fb-h" style="scroll-margin-top:16px">${head}
+  <form class="fcard" id="fbform" novalidate>
+    <fieldset style="border:none;margin:0;padding:0" class="stack g10"><legend class="lbl" style="margin-bottom:10px">How was your visit?</legend>
+      <div class="stars">${[1,2,3,4,5].map(n => `<button type="button" class="star ${n <= f.rating ? 'lit' : ''}" data-rate="${n}" aria-pressed="${f.rating === n}" aria-label="${n} star${n>1?'s':''}, ${RATE_WORDS[n-1]}">${I.star(n <= f.rating ? '#F2C14E' : '#A8927F', 26)}<span>${RATE_WORDS[n-1]}</span></button>`).join('')}</div></fieldset>
+    <fieldset style="border:none;margin:0;padding:0" class="stack g10"><legend class="lbl" style="margin-bottom:10px">What did you try? <span class="faint" style="font-weight:600">(optional)</span></legend>
+      <div class="chiprow" style="gap:8px">${FB_TAGS.map(t => `<button type="button" class="tagbtn" data-tag="${esc(t)}" aria-pressed="${f.tags.includes(t)}">${esc(t)}</button>`).join('')}</div></fieldset>
+    <div class="stack g8 field"><label for="fb-text">Anything you'd like to tell us?</label>
+      <textarea class="input" id="fb-text" maxlength="500" rows="3" placeholder="What you loved, what we can do better…">${esc(f.text)}</textarea></div>
+    <div class="stack g8 field"><label for="fb-name">Your name <span class="faint" style="font-weight:600">(optional)</span></label>
+      <input class="input" id="fb-name" maxlength="40" autocomplete="name" value="${esc(f.name)}"></div>
+    <button class="cta" type="submit" id="fb-send" ${f.rating && !f.busy ? '' : 'disabled'} style="background:linear-gradient(100deg,#F2C14E,#F2A83B);color:var(--gold-ink)">${f.rating ? 'Send feedback' : 'Tap a star to rate'}</button>
+  </form></section>`;
+}
+
+/* =========================================================
+   CUSTOMER VIEWS
+   ========================================================= */
+const V = {};
+const opt = (href,t,d,icon,bg,c) => `<a class="opt" href="${href}" data-intro="${href.slice(1)}" style="--c:${c}"><span class="tile" style="background:${bg}">${icon}</span>
+  <span class="stack" style="flex:1;gap:3px"><span class="t">${t}</span><span class="d">${d}</span></span>${I.arrow(c)}</a>`;
+
+V.home = () => {
+  const st = S.settings;
+  const rides = itemsOf('vr');
+  const minM = rides.length ? Math.min(...rides.map(r => r.mins||0)) : 2, maxM = rides.length ? Math.max(...rides.map(r => r.mins||0)) : 7;
+  return `<div class="wrap enter" style="gap:26px">
+  <div class="top"><div class="stack g4 eyebrow" style="align-items:flex-start"><span class="fest">${st.festName && !String(st.festName).includes('[') ? esc(st.festName) + ' · ' : ''}One day only</span>
+    <span class="live" style="color:${st.open ? 'var(--gold)' : 'var(--red)'}"><b style="background:currentColor"></b>${st.open ? 'Open now' : 'Closed'}</span></div>${menuBtn()}</div>
+  <div class="hero">${DIYA}
+    <h1>Diya <span class="it gold">Delights</span></h1>
+    <p class="tag">Fresh bites, a VR thrill and handmade eco goodies. One little stall, three ways to light up your fest.</p></div>
+  ${closedBanner()}${noticeBanner()}
+  ${activeMine().length ? `<div class="chiprow" style="justify-content:center"><a class="chip" href="#orders">${I.receipt('#F2A83B')} Track my ${activeMine().length > 1 ? 'orders' : 'order'}</a></div>` : ''}
+  <div class="stack g12">
+    <p class="serif it" style="font-size:20px;margin:0 0 2px 4px">What are you here for?</p>
+    ${opt('#food','Food &amp; Drinks','Fresh snacks and mojitos. Order and skip the queue.', I.bowl('#F2A83B'), '#3B2414', '#F2A83B')}
+    ${opt('#vr','VR Arena', rides.length + ' rides, ' + minM + ' to ' + maxM + ' minutes. Book your slot.', I.vr('#9DB2FF'), '#1E2142', '#9DB2FF')}
+    ${opt('#eco','Eco Products','Handmade scrubs and candles, kind to the planet.', I.leaf('#8DD0A0'), '#172C20', '#8DD0A0')}
+  </div>
+  <a class="insta" href="${igUrl()}" target="_blank" rel="noopener">
+    <span class="tile" style="width:44px;height:44px;background:#3B2414">${I.insta}</span>
+    <span class="stack" style="flex:1;min-width:0;gap:1px"><span class="k">Follow us on Instagram</span><span class="h">@${esc(igHandle())}</span></span>${I.out}</a>
+  ${feedbackSection()}
+  ${teamSection()}
+  <div class="foot stack g8" style="margin-top:8px"><p>Order here, pay at the stall by UPI.</p><p class="faint" style="font-size:12px">Made with care by Mayur &amp; team · Some photos: Unsplash · <a href="#admin" class="faint">Staff login</a></p></div>
+  </div>`;
+};
+
+V.food = () => {
+  const items = itemsOf('food');
+  const groups = [...new Set(items.map(i => i.group || 'More'))];
+  return `<div class="wrap enter">${topbar('#', myOrdersBtn())}
+  <div class="stack g8"><h1>Food &amp; <span class="it gold">Drinks</span></h1>
+    <p class="muted" style="font-size:15px;display:flex;align-items:center;gap:8px"><span class="veg"><i></i></span>Everything here is pure veg</p></div>
+  ${closedBanner()}${noticeBanner()}
+  ${S.items === null ? `<div class="stack g10">${skeleton(4)}</div>` :
+    groups.map(g => `<div class="stack g10"><h2 class="label gold">${esc(g)}</h2>
+    ${items.filter(i => (i.group || 'More') === g).map(i => itemRow(i,'#F2A83B','#1A0F12')).join('')}</div>`).join('')}
+  </div>`;
+};
+
+V.eco = () => `<div class="wrap enter">${topbar('#', myOrdersBtn())}
+  <div class="stack g8"><h1>Eco <span class="it" style="color:var(--green)">Products</span></h1>
+    <p class="muted" style="font-size:15px">The Earth Essence range. Handmade by us, kind to the planet.</p></div>
+  ${closedBanner()}${noticeBanner()}
+  <div class="stack g16">${S.items === null ? skeleton(2) : itemsOf('eco').map(it => {
+    const q = S.cart[it.id] || 0;
+    const ph = it.photo ? `<div class="photo ph" style="position:relative"><img src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err')"><span class="fb" style="flex-direction:column;gap:8px">${I.leaf('#8DD0A0').replace(/26/g,'44')}<span>Handmade at our stall</span></span></div>`
+                        : `<div class="photo">${I.leaf('#8DD0A0').replace(/26/g,'44')}<span>Handmade at our stall</span></div>`;
+    return `<div class="product" style="${it.soldOut ? 'opacity:.6' : ''}">${ph}
+      <div style="display:flex;align-items:center;gap:12px;padding:8px 18px 18px">
+        <div class="stack" style="flex:1;min-width:0;gap:3px"><p class="serif" style="font-size:22px;font-weight:600">${esc(it.name)}</p>
+          <p class="muted" style="font-size:13px">${esc(it.desc)}</p><p style="font-size:16px;font-weight:800;color:var(--green);margin-top:3px">${rs(it.price)}</p></div>
+        ${it.soldOut ? '<span class="soldout">Sold out</span>' : control(it, q, '#8DD0A0', '#0F1F14')}</div></div>`;
+  }).join('')}</div></div>`;
+
+V.cart = () => {
+  const lines = cartLines();
+  if (!lines.length) return `<div class="wrap enter">${topbar('#')}<h1>Your <span class="it gold">order</span></h1>
+    <div class="card stack g14" style="padding:32px 20px;align-items:center;text-align:center">${I.bag('#CBB8A6')}<p class="muted">Your cart is empty.</p>
+    <a class="chip" href="#food" style="color:var(--gold)">Browse the menu</a></div></div>`;
+  return `<div class="wrap enter">${topbar('javascript:history.back()')}
+  <h1>Your <span class="it gold">order</span></h1>
+  ${closedBanner()}
+  <div class="card stack" style="padding:6px 16px">
+    ${lines.map(l => `<div class="line"><div class="stack" style="flex:1;min-width:0;gap:2px"><p style="font-size:15px;font-weight:800">${esc(l.name)}</p><p class="muted" style="font-size:13px">${rs(l.price)} each</p></div>
+      <div class="mini"><button data-qty="${l.id}" data-d="-1" aria-label="Remove one ${esc(l.name)}">−</button><span style="min-width:16px;text-align:center;font-weight:800">${l.qty}</span><button data-qty="${l.id}" data-d="1" aria-label="Add one more ${esc(l.name)}">+</button></div>
+      <p style="width:60px;text-align:right;font-weight:800">${rs(l.line)}</p></div>`).join('')}
+    ${deliveryFee() ? `<div style="display:flex;justify-content:space-between;padding:12px 0 0"><p class="muted">Delivery</p><p style="font-weight:800">${rs(deliveryFee())}</p></div>` : ''}
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 12px"><p class="muted">Total</p><p style="font-size:28px;font-weight:800;color:var(--gold)">${rs(cartTotal())}</p></div>
+  </div>
+  ${orderTypeBlock()}
+  ${detailsForm('var(--gold)')}
+  <button class="cta" id="place" style="background:linear-gradient(100deg,#F2C14E,#F2A83B);color:var(--gold-ink)">Place order · ${rs(cartTotal())}</button>
+  <p class="faint" style="font-size:13px;text-align:center;margin-top:-12px">You'll get a live tracking screen and can pay by UPI straight away.</p>
+  </div>`;
+};
+
+const PLACES = ['Staff room / Office', 'Classroom', 'Library', 'Lab', 'Other'];
+function orderTypeBlock(){
+  if (S.settings.delivery === false){ S.form.mode = 'pickup'; return ''; }
+  const d = S.form.mode === 'delivery';
+  const fee = Math.max(0, Number(S.settings.deliveryFee) || 0);
+  return `<div class="stack g12">
+    <h2 class="label gold">How do you want it?</h2>
+    <div class="modes" role="group" aria-label="Order type">
+      <button class="mode" data-mode="pickup" aria-pressed="${!d}">${I.store(!d ? '#F2A83B' : '#CBB8A6')}<span class="mt">At the stall</span><span class="md">Pick up or eat at the Diya Delights stall</span></button>
+      <button class="mode" data-mode="delivery" aria-pressed="${d}">${I.scooter(d ? '#F2A83B' : '#CBB8A6')}<span class="mt">Deliver to me</span><span class="md">To your office, classroom, library…${fee ? ' · +' + rs(fee) : ' · free'}</span></button>
+    </div>
+    ${d ? `<div class="stack g10">
+      <p class="lbl">Where are you?</p>
+      <div class="chiprow" style="gap:8px">${PLACES.map(p => `<button type="button" class="tagbtn" data-place="${esc(p)}" aria-pressed="${S.form.place === p}">${esc(p)}</button>`).join('')}</div>
+      <div class="stack g8 field"><label for="f-loc">Exact location</label>
+        <textarea class="input" id="f-loc" rows="2" maxlength="160" placeholder="e.g. Principal's office, 2nd floor, Main building / Room 304, B-wing">${esc(S.form.loc)}</textarea>
+        <p class="hint faint">We'll bring it to you once it's ready. Keep your phone handy.</p></div>
+    </div>` : ''}
+  </div>`;
+}
+const deliveryText = (o) => [o.place, o.loc].filter(Boolean).join(' – ');
+V.vr = () => {
+  const rides = itemsOf('vr');
+  if (!S.vr.ride || !rides.find(r => r.id === S.vr.ride && !r.soldOut)) S.vr.ride = (rides.find(r => !r.soldOut) || {}).id || null;
+  const r = rides.find(x => x.id === S.vr.ride);
+  const taken = new Set(S.slots.filter(s => r && s.ride === r.id).map(s => s.slotMin));
+  const now = nowMin();
+  return `<div class="wrap enter">${topbar('#', myOrdersBtn())}
+  <div class="stack g8"><h1>VR <span class="it" style="color:var(--blue)">Arena</span></h1>
+    <p class="muted" style="font-size:15px">Pick a ride, pick a time, and we'll have the headset ready.</p></div>
+  ${closedBanner()}${noticeBanner()}
+  <div class="stack g10"><h2 class="label" style="color:var(--blue)">1 · Choose your ride</h2>
+  ${S.items === null ? skeleton(3) : rides.map(x => { const on = r && x.id === r.id; const c = x.tint || '#9DB2FF'; return `<button class="ride" data-ride="${x.id}" aria-pressed="${!!on}" ${x.soldOut ? 'disabled' : ''} style="border-color:${on ? c : 'var(--line)'}">
+    ${x.photo ? `<span style="--rc:${c};display:contents">${phImg(x.photo, x.name, `<span class="tile" style="width:100%;height:100%;border-radius:0;background:color-mix(in srgb, ${c} 16%, #120E1E)">${(I[x.icon] || I.vr)(c)}</span>`, 'tint-' + x.id)}</span>` : `<span class="tile" style="width:56px;height:56px;border-radius:16px;background:color-mix(in srgb, ${c} 16%, #120E1E)">${(I[x.icon] || I.vr)(c)}</span>`}
+    <span class="stack" style="flex:1;min-width:0;gap:3px"><span class="n">${esc(x.name)}</span><span class="th">${esc(x.desc)}</span>
+      <span style="margin-top:4px;display:flex;gap:8px;align-items:center"><span class="pill">${x.mins} min</span><span style="font-size:15px;font-weight:800;color:${c}">${rs(x.price)}</span>${x.soldOut ? '<span class="soldout" style="padding:4px 8px">Paused</span>' : ''}</span></span>
+    <span class="radio" style="border-color:${on ? c : 'var(--line)'}">${on ? `<i style="background:${c}"></i>` : ''}</span></button>`; }).join('')}
+  </div>
+  <div class="stack g12"><h2 class="label" style="color:var(--blue)">2 · Pick a time <span class="faint" style="letter-spacing:0;text-transform:none;font-weight:600">· today</span></h2>
+    <div class="slots">${slotList().map(t => { const off = taken.has(t) || t < now - 1 || !S.settings.open; return `<button class="slot" data-slot="${t}" aria-pressed="${S.vr.slot===t && !off}" ${off ? 'disabled' : ''} aria-label="${time12(t)}${taken.has(t) ? ', booked' : t < now - 1 ? ', passed' : ''}">${time12(t)}</button>`; }).join('')}</div>
+    <p class="faint" style="font-size:13px">Crossed-out times are booked or already passed. Slots update live.</p></div>
+  ${detailsForm('var(--blue)')}
+  <button class="cta" id="book" style="background:linear-gradient(100deg,#B9C8FF,#9DB2FF);color:var(--blue-ink)">${r ? 'Book ' + esc(r.name) + ' · ' + rs(r.price) : 'Book'}</button>
+  </div>`;
+};
+
+const FLOW = {
+  food: [ ['new','Order placed','We\'ve got it. Pay to start preparing.'], ['paid','Payment received','Your food is being prepared.'], ['ready','Ready to collect','Come to the counter and show this screen.'], ['done','Collected','Enjoy! Thanks for visiting.'] ],
+  delivery: [ ['new','Order placed','We\'ve got it. Pay to start preparing.'], ['paid','Payment received','Your food is being prepared.'], ['ready','On the way','We\'re bringing it to you now.'], ['done','Delivered','Enjoy! Thanks for ordering.'] ],
+  vr:   [ ['new','Slot booked','Pay to confirm your ride.'], ['paid','Payment received','Come to the VR stall a few minutes early.'], ['done','Ride complete','Hope you survived! Thanks for riding.'] ]
+};
+const STATUS_RANK = { new:0, paid:1, ready:2, done:3, cancelled:-1 };
+V.track = () => {
+  const o = S.order;
+  if (o === undefined || (o === null && S.orderId && !S.orderMissing)) return `<div class="wrap enter">${topbar('#')}<div class="stack g12">${skeleton(1)}${skeleton(3)}</div></div>`;
+  if (!o) return `<div class="wrap enter">${topbar('#')}<h1>Order not <span class="it gold">found</span></h1><p class="muted">This tracking link doesn't match an order. If you just ordered on another phone, open the link from that phone.</p><a class="chip" href="#">Back to home</a></div>`;
+  const vr = o.kind === 'vr';
+  const accent = vr ? '#9DB2FF' : '#F2A83B', ink = vr ? '#141026' : '#1A0F12';
+  const del = !vr && o.mode === 'delivery';
+  const steps = vr ? FLOW.vr : del ? FLOW.delivery : FLOW.food;
+  const rank = o.status === 'done' ? 99 : (vr && o.status === 'ready' ? 1 : STATUS_RANK[o.status] ?? 0);
+  const cancelled = o.status === 'cancelled';
+  const paid = rank >= 1;
+  const isReady = !vr && o.status === 'ready';
+  const head = cancelled ? ['Order', 'cancelled'] : o.status === 'done' ? (vr ? ['Ride', 'complete'] : del ? ['Order', 'delivered'] : ['Order', 'collected']) : isReady ? (del ? ['On the', 'way!'] : ['It\'s', 'ready!']) : vr ? ['Slot', 'booked!'] : ['Order', 'placed!'];
+  const lines = vr ? [[o.rideName + ' · ' + o.mins + ' min', rs(o.total)], ['Time', time12(o.slotMin) + ', ' + (o.date === todayKey() ? 'today' : o.date)]]
+                   : o.items.map(l => [l.qty + ' × ' + l.name, rs(l.qty*l.price)]);
+  return `<div class="wrap enter">${topbar()}
+  <div class="stack g12" style="align-items:center;text-align:center">
+    <span class="check" style="background:${cancelled ? '#3A2028' : isReady || o.status==='done' ? '#24402D' : vr ? '#1E2142' : '#3B2414'}">${cancelled ? '<span style="font-size:34px;color:var(--red)">✕</span>' : I.tick(isReady || o.status==='done' ? '#8DD0A0' : accent)}</span>
+    <h1 style="font-size:38px;margin-top:4px">${head[0]} <span class="it" style="color:${cancelled ? 'var(--red)' : isReady ? 'var(--green)' : accent}">${head[1]}</span></h1>
+    <p class="muted">${esc(o.name)}, your ${vr ? 'booking' : 'order'} number is</p>
+    <p class="serif" style="font-size:52px;font-weight:700;line-height:1">#${pad3(o.no)}</p>
+    ${!cancelled && o.status !== 'done' ? `<p class="live" style="font-size:13px;font-weight:700;color:var(--muted)"><b style="background:var(--green)"></b>Live: this screen updates by itself</p>` : ''}
+  </div>
+  ${isReady ? (del ? `<div class="ready">${I.scooter('#CFE8D6',30)}<div class="stack g4"><p style="font-size:18px;font-weight:800;color:#E5F5EA">Your order is on the way!</p><p style="font-size:14px;color:#CFE8D6">We're bringing order #${pad3(o.no)} to ${esc(deliveryText(o))}.</p></div></div>`
+    : `<div class="ready">${I.bell('#CFE8D6')}<div class="stack g4"><p style="font-size:18px;font-weight:800;color:#E5F5EA">Your order is ready!</p><p style="font-size:14px;color:#CFE8D6">Head to the counter and show order #${pad3(o.no)}.</p></div></div>`) : ''}
+  ${del && !cancelled && !isReady && o.status !== 'done' ? `<div class="where">${I.pin('#F2C14E')}<p><b>Delivering to:</b> ${esc(deliveryText(o))}</p></div>` : ''}
+  ${!vr && !del && !cancelled && o.status !== 'done' && !isReady ? `<div class="where" style="background:#24152A;border-color:var(--line);color:var(--muted)">${I.store('#CBB8A6',20)}<p>Pick up at the stall when it's ready.</p></div>` : ''}
+  ${cancelled ? `<div class="notice closed">${I.info('#F6C9C3')}<p>This ${vr ? 'booking' : 'order'} was cancelled by the stall. Message Mayur if you think this is a mistake.</p></div>` :
+  `<div class="track" style="--sc:${accent}">${steps.map(([k,t,s], i) => { const lastDone = rank === 99 ? steps.length - 1 : rank; const done = i <= lastDone; const now = i === lastDone + 1; return `<div class="tstep ${done ? 'done' : ''} ${now ? 'now' : ''}">
+      <span class="tdot">${done ? I.tick(ink, 16) : now ? '<i></i>' : ''}</span>
+      <div class="stack g4"><span class="tt">${t}</span>${i === lastDone ? `<span class="ts">${s}</span>` : now ? '<span class="ts">Up next</span>' : ''}</div></div>`; }).join('')}</div>`}
+  <div class="card stack" style="padding:6px 18px">
+    ${lines.map(l => `<div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #33223A"><p>${esc(l[0])}</p><p style="font-weight:800">${esc(l[1])}</p></div>`).join('')}
+    ${o.fee ? `<div style="display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #33223A"><p>Delivery</p><p style="font-weight:800">${rs(o.fee)}</p></div>` : ''}
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 12px"><p class="muted">${paid ? 'Paid' : 'To pay'}</p><p style="font-size:26px;font-weight:800;color:${paid ? 'var(--green)' : accent}">${rs(o.total)}</p></div></div>
+  ${!cancelled && !paid ? payBlock(o, accent, ink, vr) : ''}
+  ${!cancelled && o.status !== 'done' ? `<a class="cta" href="${waLink(S.settings.sellerWhatsApp, orderMessage(o))}" target="_blank" rel="noopener" style="background:#1A2A20;color:#CFE8D6;border:1px solid #2E4A38">${I.chat('#8DD0A0')} Send to Mayur on WhatsApp</a>` : ''}
+  ${o.status === 'done' && !S.fb.sent ? `<a class="cta" href="#feedback" style="background:#2E2215;color:var(--gold2);border:1px solid #5A4220">${I.star('#F2C14E',22)} Rate your experience</a>` : ''}
+  <div class="stack g4" style="align-items:center"><a class="ghost muted" href="#orders">All my orders</a><a class="ghost muted" href="#">Back to home</a></div>
+  </div>`;
+};
+
+function payBlock(o, accent, ink, vr){
+  const note = (vr ? 'VR #' : 'Order #') + pad3(o.no);
+  return `<section class="paycard" aria-labelledby="pay-h">
+    <p id="pay-h" class="serif" style="font-size:22px;font-weight:600">Pay <span style="color:${accent}">${rs(o.total)}</span></p>
+    ${upiReady() ? `<a class="cta" href="${upiLink(o.total, note)}" style="background:${accent};color:${ink}">${I.pay(ink)} Pay with UPI app</a>
+      <p class="faint" style="font-size:13px;margin-top:-6px">Opens GPay, PhonePe or Paytm with ${rs(o.total)} filled in.</p>
+      ${PAY_QR ? '<p class="or">or scan our QR</p>' : ''}` : ''}
+    ${PAY_QR ? `<img class="qrimg" src="${PAY_QR}" alt="PhonePe UPI QR code for ${esc(S.settings.payeeName || 'Diya Delights')}" width="240">
+      <a class="btn" href="${PAY_QR}" download="DiyaDelights-PayQR.jpg" style="min-height:48px">${I.out.replace(/#F2A83B/g,'#F7EBD8').replace('<path d="M7 17 17 7"/><path d="M8 7h9v9"/>','<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>')} Save QR to gallery</a>
+      <ol style="margin:0;padding-left:20px;text-align:left;font-size:14px;line-height:1.6;color:var(--muted)">
+        <li>Save the QR (or long-press it and choose <b>Save image</b>).</li>
+        <li>In GPay / PhonePe / Paytm tap <b>Scan</b>, then the <b>gallery</b> icon, and pick it.</li>
+        <li>Enter <b style="color:var(--text)">${rs(o.total)}</b> and add <b style="color:var(--text)">${note}</b> as the note.</li></ol>
+      <p class="faint" style="font-size:13px">Paying ${esc(S.settings.payeeName || '')} · You can also scan the QR at the counter.</p>` : ''}
+    <p style="font-size:13px;color:#CFE8D6">This screen ticks to <b>Payment received</b> once the stall confirms it.</p>
+  </section>`;
+}
+const MINE_LABEL = { new:['Placed','#F2C14E'], paid:['Paid','#B9C8FF'], ready:['Ready','#8DD0A0'], done:['Completed','#B8B0A8'], cancelled:['Cancelled','#FF8A7A'] };
+V.orders = () => { const list = recentMine(); return `<div class="wrap enter">${topbar()}
+  <div class="stack g8"><h1>My <span class="it gold">orders</span></h1><p class="muted" style="font-size:14px">Orders you placed on this phone today.</p></div>
+  ${list.length ? `<div class="stack g10">${list.map(m => { const st = MINE_LABEL[mineStatus[m.id]] || ['…','#A8927F']; return `<a class="row" href="#track/${esc(m.id)}" style="text-decoration:none">
+    <span class="tile" style="background:${m.kind==='vr' ? '#1E2142' : '#3B2414'}">${m.kind === 'vr' ? I.vr('#9DB2FF') : I.bowl('#F2A83B')}</span>
+    <div class="stack" style="flex:1;min-width:0;gap:2px"><p class="name">${m.kind === 'vr' ? 'VR booking' : 'Order'} #${pad3(m.no)}</p><p class="desc">${esc(m.label || '')} · ${ago(m.t)}</p></div>
+    <span class="status" style="background:#2A1C30;color:${st[1]}">${st[0]}</span></a>`; }).join('')}</div>
+    <button class="ghost faint" data-clear-mine>Clear my order history</button>`
+  : `<div class="card stack g14" style="padding:28px 20px;align-items:center;text-align:center">${I.receipt('#CBB8A6')}<p class="muted">No orders yet today on this phone.</p><a class="chip" href="#food" style="color:var(--gold)">Order something</a></div>`}
+  </div>`; };
+
+/* =========================================================
+   STALL DASHBOARD  (#admin)
+   ========================================================= */
+const STATUS_STYLE = { new:['New','#3B2414','#F2C14E'], paid:['Paid','#1E2142','#B9C8FF'], ready:['Ready','#24402D','#8DD0A0'], done:['Done','#2A2A2A','#B8B0A8'], cancelled:['Cancelled','#3A2028','#FF8A7A'] };
+const statusPill = (s) => { const [t,bg,c] = STATUS_STYLE[s] || STATUS_STYLE.new; return `<span class="status" style="background:${bg};color:${c}">${t}</span>`; };
+function nextActions(o){
+  if (o.status === 'cancelled' || o.status === 'done') return '';
+  const a = [];
+  if (o.status === 'new') a.push(`<button class="btn pri" data-st="${o.id}" data-to="paid">Mark paid</button>`);
+  const dl = o.mode === 'delivery';
+  if (o.kind !== 'vr' && (o.status === 'new' || o.status === 'paid')) a.push(`<button class="btn ok" data-st="${o.id}" data-to="ready">${dl ? 'Out for delivery' : 'Ready'}</button>`);
+  if (o.kind === 'vr' || o.status === 'ready') a.push(`<button class="btn ok" data-st="${o.id}" data-to="done">${o.kind === 'vr' ? 'Ride done' : dl ? 'Delivered' : 'Collected'}</button>`);
+  a.push(`<button class="btn bad" data-cancel="${o.id}">Cancel</button>`);
+  return a.join('');
+}
+function orderCard(o){
+  const fresh = S.admin.seen && !S.admin.seen.has(o.id) && o.status === 'new';
+  const what = o.kind === 'vr' ? `<p style="font-weight:800">${esc(o.rideName)} · ${time12(o.slotMin)}${o.date !== todayKey() ? ' · ' + esc(o.date) : ''}</p>`
+    : `<div class="stack g4">${(o.items||[]).map(l => `<p style="display:flex;justify-content:space-between;gap:10px"><span><b>${l.qty}×</b> ${esc(l.name)}</span><span class="muted">${rs(l.qty*l.price)}</span></p>`).join('')}</div>`;
+  const readyMsg = `Hi ${o.name}! Your Diya Delights ${o.kind === 'vr' ? 'VR slot' : 'order'} #${pad3(o.no)} is ${o.kind === 'vr' ? 'coming up — please come to the VR stall' : o.mode === 'delivery' ? 'on the way to ' + deliveryText(o) + ' 🛵' : 'ready — please collect it from the counter'} 🪔`;
+  return `<div class="ocard ${fresh ? 'fresh' : ''}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div class="row-c g10"><span class="no">#${pad3(o.no)}</span><span class="pill" style="background:${o.kind==='vr' ? '#1E2142' : '#3B2414'};color:${o.kind==='vr' ? '#B9C8FF' : '#F2C14E'}">${o.kind === 'vr' ? 'VR' : o.mode === 'delivery' ? '🛵 Delivery' : 'Pick up'}</span></div>
+      ${statusPill(o.status)}</div>
+    <div class="row-c" style="justify-content:space-between;gap:10px"><p><b>${esc(o.name)}</b> <span class="faint">· ${ago(o.createdAt)}</span></p><a class="btn" style="min-height:36px;padding:0 10px" href="${waLink('91' + o.phone, readyMsg)}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(o.name)}">${I.chat('#8DD0A0').replace(/22/g,'18')}</a></div>
+    ${o.kind !== 'vr' ? (o.mode === 'delivery' ? `<div class="where">${I.pin('#F2C14E',18)}<p><b>DELIVER TO:</b> ${esc(deliveryText(o))}</p></div>` : `<p class="faint" style="font-size:13px;display:flex;gap:6px;align-items:center">${I.store('#A8927F',16)} Pick up at stall</p>`) : ''}
+    ${what}
+    <div class="row-c" style="justify-content:space-between;border-top:1px solid #33223A;padding-top:10px"><span class="muted">Total${o.fee ? ' (incl. ' + rs(o.fee) + ' delivery)' : ''}</span><span style="font-size:20px;font-weight:800">${rs(o.total)}</span></div>
+    <div class="btns">${nextActions(o)}</div></div>`;
+}
+
+V.admin = () => {
+  const A = S.admin;
+  if (A.user === undefined) return `<div class="wrap enter">${skeleton(2)}</div>`;
+  if (!A.user) return `<div class="wrap enter" style="justify-content:center">
+    <div class="stack g8" style="align-items:center;text-align:center">${DIYA.replace('class="diya"','class="diya" style="width:120px;height:108px"')}<h1 style="font-size:34px">Stall <span class="it gold">dashboard</span></h1>
+    <p class="muted">${DB.demo ? 'Demo mode: enter the PIN to manage orders on this device.' : 'For the Diya Delights team only.'}</p></div>
+    <form id="login" class="stack g14">
+      ${DB.demo ? '' : `<div class="stack g8 field"><label for="a-email">Email</label><input class="input" id="a-email" type="email" autocomplete="username" required></div>`}
+      <div class="stack g8 field"><label for="a-pw">${DB.demo ? 'PIN' : 'Password'}</label><input class="input" id="a-pw" type="password" ${DB.demo ? 'inputmode="numeric"' : ''} autocomplete="current-password" required></div>
+      ${A.err ? `<p class="hint" style="color:var(--red)">${esc(A.err)}</p>` : ''}
+      <button class="cta" type="submit" style="background:var(--gold);color:var(--gold-ink)">Log in</button>
+    </form><a class="ghost muted" href="#">Back to the shop</a></div>`;
+  const tabs = [['live','Live orders'],['vr','VR schedule'],['menu','Menu & prices'],['feedback','Feedback'],['settings','Settings']];
+  return `<div class="wrap wide enter" style="gap:20px;padding-bottom:60px">
+    <div class="top"><div class="stack g4"><p class="brand">Diya <span>Delights</span> <span class="faint" style="font-family:var(--sans);font-size:13px;font-weight:700">· Stall dashboard</span></p>
+      ${DB.demo ? '<span class="demo">Demo mode · data only on this device</span>' : ''}</div>
+      <div class="row-c g8">${PAY_QR ? '<button class="btn" data-qr>Pay QR</button>' : ''}<button class="iconbtn" id="sound" aria-label="${A.sound ? 'Mute new-order sound' : 'Turn on new-order sound'}" aria-pressed="${A.sound}">${A.sound ? I.bell('#F2A83B') : I.bell('#7E6A5C')}</button><button class="btn" id="logout">Log out</button></div></div>
+    <div class="tabs" role="tablist">${tabs.map(([k,t]) => `<button role="tab" aria-selected="${A.tab===k}" data-tab="${k}">${t}</button>`).join('')}</div>
+    ${A.qr && PAY_QR ? `<div class="qrmodal" data-qrclose role="dialog" aria-modal="true" aria-label="Payment QR"><div class="box"><p style="font-weight:800;font-size:18px">Scan to pay Diya Delights</p><img src="${PAY_QR}" alt="Payment QR code"><button class="btn" data-qrclose style="background:#1A0F12;color:#F7EBD8;border:none;width:100%">Close</button></div></div>` : ''}
+    ${A.tab === 'live' ? adminLive() : A.tab === 'vr' ? adminVR() : A.tab === 'menu' ? adminMenu() : A.tab === 'feedback' ? adminFeedback() : adminSettings()}
+  </div>`;
+};
+
+function adminLive(){
+  const A = S.admin, all = A.orders;
+  if (A.permErr) return `<div class="notice closed">${I.info('#F6C9C3')}<p>This account can't read orders. Make sure its email is listed in the Firestore rules (see setup steps).</p></div>`;
+  if (!all) return `<div class="ocards">${skeleton(3)}</div>`;
+  const today = all.filter(o => new Date(o.createdAt).toDateString() === new Date().toDateString());
+  const live = today.filter(o => o.status !== 'cancelled');
+  const sales = live.filter(o => o.status !== 'new').reduce((a,o) => a + (o.total||0), 0);
+  const pending = live.filter(o => o.status === 'new').reduce((a,o) => a + (o.total||0), 0);
+  const active = all.filter(o => ['new','paid','ready'].includes(o.status));
+  const list = A.filter === 'delivery' ? all.filter(o => o.mode === 'delivery' && ['new','paid','ready'].includes(o.status)) : A.filter === 'active' ? active : A.filter === 'food' ? all.filter(o => o.kind !== 'vr' && o.status !== 'cancelled') : A.filter === 'vr' ? all.filter(o => o.kind === 'vr' && o.status !== 'cancelled') : all;
+  return `<div class="tiles">
+      <div class="stat"><p class="k">Collected today</p><p class="v" style="color:var(--green)">${rs(sales)}</p></div>
+      <div class="stat"><p class="k">Awaiting payment</p><p class="v gold">${rs(pending)}</p></div>
+      <div class="stat"><p class="k">Orders today</p><p class="v">${live.length}</p></div></div>
+    <div class="filter" role="group" aria-label="Filter orders">${[['active','Active (' + active.length + ')'],['delivery','🛵 Deliveries (' + active.filter(o => o.mode === 'delivery').length + ')'],['food','Food & Eco'],['vr','VR'],['all','All']].map(([k,t]) => `<button data-filter="${k}" aria-pressed="${A.filter===k}">${t}</button>`).join('')}</div>
+    ${list.length ? `<div class="ocards">${list.map(orderCard).join('')}</div>` : `<div class="card" style="padding:28px;text-align:center"><p class="muted">${A.filter === 'active' ? 'No active orders. New ones pop up here with a sound.' : 'Nothing here yet.'}</p></div>`}`;
+}
+function adminVR(){
+  const all = S.admin.orders || [];
+  const rides = itemsOf('vr');
+  const today = all.filter(o => o.kind === 'vr' && o.date === todayKey() && o.status !== 'cancelled').sort((a,b) => a.slotMin - b.slotMin);
+  const now = nowMin();
+  return `<p class="muted">Today's bookings by time. Up next is highlighted.</p>
+  <div class="ocards" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${rides.map(r => { const bs = today.filter(o => o.ride === r.id); const c = r.tint || '#9DB2FF'; const nextIdx = bs.findIndex(o => o.status !== 'done' && o.slotMin + (r.mins||0) >= now);
+    return `<div class="ocard" style="animation:none"><div class="row-c g10"><span class="tile" style="width:40px;height:40px;border-radius:12px;background:color-mix(in srgb, ${c} 16%, #120E1E)">${(I[r.icon] || I.vr)(c).replace(/28/g,'22')}</span><div class="stack"><p style="font-weight:800">${esc(r.name)}</p><p class="faint" style="font-size:13px">${bs.length} booked · ${r.mins} min · ${rs(r.price)}</p></div></div>
+      <div class="sched">${bs.length ? bs.map((o,i) => `<div class="srow" style="${i === nextIdx ? 'border-color:' + c : ''};${o.status==='done' ? 'opacity:.55' : ''}"><span class="tm" style="color:${i===nextIdx ? c : 'inherit'}">${time12(o.slotMin)}</span><span style="flex:1;min-width:0"><b>${esc(o.name)}</b> <span class="faint">#${pad3(o.no)}</span></span>${statusPill(o.status)}${o.status !== 'done' ? `<button class="btn ok" style="min-height:36px;padding:0 10px" data-st="${o.id}" data-to="${o.status==='new' ? 'paid' : 'done'}">${o.status==='new' ? 'Paid' : 'Done'}</button>` : ''}</div>`).join('') : '<p class="faint" style="font-size:14px">No bookings yet.</p>'}</div></div>`; }).join('')}</div>`;
+}
+function itemEditor(it){
+  const isVR = it.section === 'vr';
+  return `<form class="ed" data-item="${esc(it.id)}">
+    <div class="stack g4"><label class="lbl" for="n-${esc(it.id)}">Name</label><input class="input" id="n-${esc(it.id)}" name="name" value="${esc(it.name)}" required></div>
+    <div class="stack g4"><label class="lbl" for="p-${esc(it.id)}">Price ₹</label><input class="input" id="p-${esc(it.id)}" name="price" type="number" min="0" step="1" inputmode="numeric" value="${esc(it.price)}" required></div>
+    <div class="stack g4 full"><label class="lbl" for="d-${esc(it.id)}">Description</label><input class="input" id="d-${esc(it.id)}" name="desc" value="${esc(it.desc)}"></div>
+    ${isVR ? `<div class="stack g4"><label class="lbl" for="m-${esc(it.id)}">Minutes</label><input class="input" id="m-${esc(it.id)}" name="mins" type="number" min="1" value="${esc(it.mins)}"></div><div></div>`
+           : it.section === 'food' ? `<div class="stack g4"><label class="lbl" for="g-${esc(it.id)}">Category</label><input class="input" id="g-${esc(it.id)}" name="group" value="${esc(it.group)}" placeholder="e.g. Bites"></div><div></div>` : ''}
+    <div class="stack g4 full"><label class="lbl" for="ph-${esc(it.id)}">Photo link <span class="faint" style="font-weight:600">(optional)</span></label><input class="input" id="ph-${esc(it.id)}" name="photo" type="url" value="${esc(it.photo || '')}" placeholder="https://… .jpg"></div>
+    <div class="full" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <label class="switch"><input type="checkbox" name="soldOut" ${it.soldOut ? 'checked' : ''}> ${isVR ? 'Paused' : 'Sold out'}</label>
+      <div class="btns"><button type="button" class="btn bad" data-del="${esc(it.id)}">Delete</button><button type="submit" class="btn pri">Save</button></div></div>
+  </form>`;
+}
+function adminMenu(){
+  const secs = [['food','Food & Drinks','#F2A83B'],['eco','Eco Products','#8DD0A0'],['vr','VR rides','#9DB2FF']];
+  return `${!DB.demo && S.items && S.items.every(i => DEFAULT_ITEMS.some(d => d.id === i.id)) && S.itemsFromDefaults ? `<div class="notice">${I.info('#F6DDB3')}<p>The menu isn't saved to the database yet. <button class="btn pri" id="seed" style="margin-left:6px;min-height:36px">Save default menu</button></p></div>` : ''}
+  <p class="muted">Changes go live on every customer's phone instantly. Toggle <b>Sold out</b> when something runs out.</p>
+  ${secs.map(([k,t,c]) => `<section class="stack g10"><div class="row-c" style="justify-content:space-between"><h2 class="label" style="color:${c}">${t}</h2><button class="btn" data-addsec="${k}">+ Add ${k === 'vr' ? 'ride' : 'item'}</button></div>
+    <div class="ocards" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${itemsOf(k).map(itemEditor).join('')}</div></section>`).join('')}`;
+}
+function adminFeedback(){
+  const list = S.feedback;
+  if (!list) return `<div class="ocards">${skeleton(3)}</div>`;
+  const n = list.length, avg = n ? list.reduce((a,f) => a + (f.rating||0), 0) / n : 0;
+  const happy = n ? Math.round(list.filter(f => f.rating >= 4).length / n * 100) : 0;
+  const stars = (r) => [1,2,3,4,5].map(i => I.star(i <= r ? '#F2C14E' : '#4A3352', 18).replace('fill="none"', i <= r ? 'fill="#F2C14E"' : 'fill="none"')).join('');
+  return `<div class="tiles">
+      <div class="stat"><p class="k">Average rating</p><p class="v gold">${n ? avg.toFixed(1) : '–'} <span style="font-size:15px" class="faint">/ 5</span></p></div>
+      <div class="stat"><p class="k">Responses</p><p class="v">${n}</p></div>
+      <div class="stat"><p class="k">Rated 4–5 stars</p><p class="v" style="color:var(--green)">${n ? happy + '%' : '–'}</p></div></div>
+    ${n ? `<div class="ocards">${list.map(f => `<div class="ocard" style="animation:none;gap:10px">
+      <div class="row-c" style="justify-content:space-between;gap:10px"><div class="row-c" style="gap:2px">${stars(f.rating)}</div><span class="faint" style="font-size:13px">${ago(f.createdAt)}</span></div>
+      ${f.text ? `<p style="font-size:15px">“${esc(f.text)}”</p>` : '<p class="faint" style="font-size:14px">No comment</p>'}
+      <div class="row-c" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-weight:800">${esc(f.name || 'Anonymous')}</span><span class="row-c g4" style="flex-wrap:wrap">${(f.tags||[]).map(t => `<span class="pill">${esc(t)}</span>`).join('')}</span></div></div>`).join('')}</div>`
+      : `<div class="card" style="padding:28px;text-align:center"><p class="muted">No feedback yet. It appears here as soon as a visitor sends it.</p></div>`}`;
+}
+function adminSettings(){
+  const s = S.settings;
+  const f = (id, label, val, type='text', extra='') => `<div class="stack g4"><label class="lbl" for="s-${id}">${label}</label><input class="input" id="s-${id}" name="${id}" type="${type}" value="${esc(val)}" ${extra}></div>`;
+  return `<form id="settings" class="stack g16" style="max-width:560px">
+    <div class="card" style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="stack g4"><p style="font-weight:800">Stall is open</p><p class="faint" style="font-size:13px">Turn off to pause all orders and bookings.</p></div><label class="switch"><input type="checkbox" name="open" ${s.open ? 'checked' : ''}><span class="sr">Stall open</span></label></div>
+    <div class="card" style="padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="stack g4"><p style="font-weight:800">Allow delivery on campus</p><p class="faint" style="font-size:13px">Customers can ask for delivery to an office, classroom or library.</p></div><label class="switch"><input type="checkbox" name="delivery" ${s.delivery !== false ? 'checked' : ''}><span class="sr">Allow delivery</span></label></div>
+    ${f('deliveryFee','Delivery charge ₹ (0 = free)', s.deliveryFee || 0, 'number', 'min="0" max="100"')}
+    <div class="stack g4"><label class="lbl" for="s-notice">Announcement banner <span class="faint" style="font-weight:600">(optional)</span></label><input class="input" id="s-notice" name="notice" value="${esc(s.notice)}" placeholder="e.g. Lichi mojito back in 10 minutes!"></div>
+    ${f('upiId','UPI ID for payments', s.upiId, 'text', 'placeholder="e.g. 9373875400@ybl"')}
+    ${f('sellerWhatsApp','WhatsApp number for orders (with 91)', s.sellerWhatsApp, 'tel')}
+    ${f('festName','Fest name', s.festName)}
+    ${f('instagram','Instagram handle (no @)', s.instagram)}
+    <div class="leads" style="grid-template-columns:repeat(3,minmax(0,1fr))">${f('vrStart','VR first slot', s.vrStart, 'time')}${f('vrEnd','VR last slot before', s.vrEnd, 'time')}${f('vrGap','Gap (min)', s.vrGap, 'number', 'min="2" max="60"')}</div>
+    <button class="cta" type="submit" style="background:var(--gold);color:var(--gold-ink)">Save settings</button>
+    ${DB.demo ? '<button type="button" class="ghost" id="reset" style="color:var(--red)">Reset demo data</button>' : ''}
+  </form>`;
+}
+
+/* =========================================================
+   ROUTER / RENDER
+   ========================================================= */
+let current = '';
+const NAV = [];
+function trackNav(){
+  const h = location.hash || '#';
+  if (NAV.length > 1 && NAV[NAV.length - 2] === h) NAV.pop();
+  else if (NAV[NAV.length - 1] !== h) NAV.push(h);
+}
+function goBack(){ if (NAV.length > 1) history.back(); else location.hash = '#'; }
+const route = () => { const h = (location.hash || '#').slice(1); const [r, arg] = h.split('/'); return { r: r || 'home', arg }; };
+function render(keepScroll){
+  const { r, arg } = route();
+  const alias = { about: 'team', feedback: 'feedback' }[r];
+  const view = alias ? V.home : (V[r] || V.home);
+  const y = scrollY;
+  const focus = document.activeElement && document.activeElement.id ? { id: document.activeElement.id, s: document.activeElement.selectionStart } : null;
+  const app = $('#app');
+  app.innerHTML = view(arg);
+  if (keepScroll && r === current){
+    app.firstElementChild && app.firstElementChild.classList.remove('enter');
+    scrollTo(0, y);
+    if (focus){ const el = document.getElementById(focus.id); if (el){ el.focus({preventScroll:true}); try { if (focus.s != null) el.setSelectionRange(focus.s, focus.s); } catch(e){} } }
+  } else if (alias){ requestAnimationFrame(() => { const el = document.getElementById(alias); el && el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); }
+  else scrollTo(0, 0);
+  current = r;
+  renderDrawer();
+  renderBar(r);
+  wireForm();
+  document.title = 'Diya Delights' + ({about:' · About us', feedback:' · Feedback', food:' · Food & Drinks', vr:' · VR Arena', eco:' · Eco Products', cart:' · Your order', track:' · Tracking', orders:' · My orders', admin:' · Dashboard'}[r] || '');
+}
+const refresh = () => { const { r } = route(); if (r === 'admin' && S.admin.editing) return; render(true); };
+let lastTotal = null;
+function renderBar(r){
+  const n = cartCount();
+  if ((r === 'food' || r === 'eco') && n > 0 && S.settings.open && !S.drawer){
+    const eco = r === 'eco';
+    const bg = eco ? 'linear-gradient(100deg,#A9E0B7,#8DD0A0)' : 'linear-gradient(100deg,#F2C14E,#F2A83B)', ink = eco ? '#0F1F14' : '#1A0F12';
+    const t = cartTotal(), had = $('#bar .bar');
+    $('#bar').innerHTML = `<div class="bar" style="background:${bg};color:${ink};${had ? 'animation:none' : ''}">
+      <div class="stack"><span class="c">${n === 1 ? '1 item' : n + ' items'}</span><span class="t ${had && lastTotal !== t ? 'bump' : ''}">${rs(t)}</span></div>
+      <a href="#cart" style="background:${ink}">View cart ${I.arrow('#F7EBD8')}</a></div>`;
+    lastTotal = t;
+  } else { $('#bar').innerHTML = ''; lastTotal = null; }
+}
+function wireForm(){
+  const name = $('#f-name'), phone = $('#f-phone'), hint = $('#f-hint');
+  const btn = $('#place') || $('#book');
+  if (!btn) return;
+  const check = () => {
+    const p = S.form.phone;
+    if (hint){
+      hint.textContent = !p ? 'We only use this for your order.' : (phoneOk(p) ? 'Looks good.' : 'Enter a valid 10-digit mobile number.');
+      hint.style.color = !p ? 'var(--faint)' : (phoneOk(p) ? 'var(--green)' : '#FF9A8A');
+    }
+    let ok = S.form.name.trim().length > 0 && phoneOk(p) && S.settings.open && !S.busy;
+    if (btn.id === 'place' && isDelivery()) ok = ok && S.form.loc.trim().length >= 3;
+    if (btn.id === 'book') ok = ok && S.vr.slot !== null && !!S.vr.ride;
+    btn.disabled = !ok;
+  };
+  if (name) name.addEventListener('input', e => { S.form.name = e.target.value; saveLocal(); check(); });
+  const loc = $('#f-loc'); if (loc) loc.addEventListener('input', e => { S.form.loc = e.target.value; saveLocal(); check(); });
+  if (phone) phone.addEventListener('input', e => {
+    const v = e.target.value.replace(/[^0-9]/g,'').slice(-10);
+    if (v !== e.target.value) e.target.value = v;
+    S.form.phone = v; saveLocal(); check();
+  });
+  check();
+}
+
+/* ---------------- subscriptions per route ---------------- */
+let slotUnsub = null, slotDate = null;
+function ensureSlots(){
+  const d = todayKey();
+  if (slotDate === d) return;
+  slotUnsub && slotUnsub(); slotDate = d;
+  slotUnsub = DB.watchSlots(d, (list) => {
+    S.slots = list;
+    if (!S.busy && S.vr.slot !== null && list.some(s => s.ride === S.vr.ride && s.slotMin === S.vr.slot)){ S.vr.slot = null; toast('That slot was just booked by someone else.'); }
+    if (route().r === 'vr') refresh();
+  });
+}
+function ensureOrder(id){
+  if (S.orderId === id) return;
+  S.orderUnsub && S.orderUnsub();
+  S.orderId = id; S.order = undefined; S.orderMissing = false; S.lastStatus = null;
+  S.orderUnsub = DB.watchOrder(id, (o) => {
+    if (!o){ S.orderMissing = true; S.order = null; }
+    else {
+      if (S.lastStatus && S.lastStatus !== o.status && o.status === 'ready'){ sparkBurst(); ding(); try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch(e){} toast(o.mode === 'delivery' ? 'Your order is on the way! 🛵' : 'Your order is ready! 🎉'); }
+      else if (S.lastStatus && S.lastStatus !== o.status && o.status === 'paid'){ toast('Payment received ✓'); }
+      S.lastStatus = o.status; S.order = o;
+    }
+    if (route().r === 'track') refresh();
+  });
+}
+function ensureAdmin(){
+  const A = S.admin;
+  if (A.authWired) return; A.authWired = true;
+  DB.onAuth((u) => {
+    A.user = u; A.err = '';
+    A.unsub && A.unsub(); A.unsub = null; A.orders = null; A.seen = null; A.permErr = false;
+    if (u){
+      A.unsub = DB.watchOrders((list) => {
+        if (A.seen){ const fresh = list.filter(o => !A.seen.has(o.id) && o.status === 'new'); if (fresh.length && A.sound){ ding(); toast('New ' + (fresh[0].kind === 'vr' ? 'VR booking' : 'order') + ' #' + pad3(fresh[0].no)); } }
+        A.orders = list;
+        if (!A.seen) A.seen = new Set(list.map(o => o.id));
+        else setTimeout(() => { list.forEach(o => A.seen.add(o.id)); }, 8000);
+        if (route().r === 'admin') refresh();
+      }, (e) => { A.permErr = true; if (route().r === 'admin') refresh(); });
+      A.fbUnsub = DB.watchFeedback((list) => { S.feedback = list; if (route().r === 'admin' && A.tab === 'feedback') refresh(); }, () => { S.feedback = []; });
+    } else { A.fbUnsub && A.fbUnsub(); S.feedback = null; }
+    if (route().r === 'admin') render(true);
+  });
+}
+function onRoute(){
+  trackNav();
+  const { r, arg } = route();
+  if (r === 'vr') ensureSlots();
+  if (r === 'track' && arg) ensureOrder(arg);
+  if (r === 'admin') ensureAdmin();
+  render(false);
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+document.addEventListener('click', async (e) => {
+  const t = e.target;
+  const intro = t.closest('[data-intro]');
+  if (intro && !e.ctrlKey && !e.metaKey){ e.preventDefault(); playIntro(intro.dataset.intro, intro.getAttribute('href')); return; }
+  if (t.closest('[data-back]')){ goBack(); return; }
+  if (t.closest('[data-clear-mine]')){ S.mine = []; saveLocal(); toast('Order history cleared'); render(true); return; }
+  if (t.closest('[data-menu]')){ setDrawer(true); return; }
+  if (t.closest('[data-qr]')){ S.admin.qr = true; render(true); return; }
+  if (t.closest('[data-qrclose]') && !t.closest('.box a')){ S.admin.qr = false; render(true); return; }
+  if (t.closest('[data-close]')){ setDrawer(false); return; }
+  if (t.closest('#drawer a')){ S.drawer = false; const href = t.closest('a').getAttribute('href'); if (href === location.hash || (href === '#' && !location.hash)){ e.preventDefault(); renderDrawer(); onRoute(); } else renderDrawer(); return; }
+  const md = t.closest('[data-mode]');
+  if (md){ S.form.mode = md.dataset.mode; saveLocal(); render(true); if (md.dataset.mode === 'delivery') setTimeout(() => { const l = $('#f-loc'); l && !S.form.loc && l.focus(); }, 50); return; }
+  const pl = t.closest('[data-place]');
+  if (pl){ S.form.place = S.form.place === pl.dataset.place ? '' : pl.dataset.place; saveLocal(); render(true); return; }
+  const rate = t.closest('[data-rate]');
+  if (rate){ S.fb.rating = Number(rate.dataset.rate); render(true); return; }
+  const tag = t.closest('[data-tag]');
+  if (tag){ const v = tag.dataset.tag; S.fb.tags = S.fb.tags.includes(v) ? S.fb.tags.filter(x => x !== v) : S.fb.tags.concat(v); render(true); return; }
+  if (t.closest('[data-fb-again]')){ S.fb = { rating: 0, tags: [], text: '', name: '', sent: false, busy: false }; render(true); return; }
+  const q = t.closest('[data-qty]');
+  if (q){
+    const id = q.dataset.qty, d = Number(q.dataset.d);
+    S.cart[id] = Math.max(0, (S.cart[id]||0) + d);
+    if (!S.cart[id]) delete S.cart[id];
+    saveLocal(); render(true); return;
+  }
+  const rd = t.closest('[data-ride]');
+  if (rd && !rd.disabled){ S.vr.ride = rd.dataset.ride; S.vr.slot = null; render(true); return; }
+  const sl = t.closest('[data-slot]');
+  if (sl && !sl.disabled){ S.vr.slot = Number(sl.dataset.slot); render(true); return; }
+
+  if (t.closest('#place') && !S.busy){
+    const lines = cartLines(); if (!lines.length) return;
+    const btn = $('#place'); S.busy = true; btn.classList.add('loading'); btn.disabled = true;
+    const o = { kind:'food', items: lines.map(l => ({ id:l.id, name:l.name, qty:l.qty, price:l.price })), total: cartTotal(), name: S.form.name.trim(), phone: S.form.phone,
+      mode: isDelivery() ? 'delivery' : 'pickup', place: isDelivery() ? S.form.place : '', loc: isDelivery() ? S.form.loc.trim().slice(0,160) : '', fee: deliveryFee() };
+    try {
+      const { id, no } = await DB.placeOrder(o);
+      notifySeller(orderMessage({ ...o, id, no }));
+      setTimeout(watchMine, 0);
+      S.mine.unshift({ id, no, kind:'food', t: Date.now(), label: lines.map(l => l.qty + '× ' + l.name).join(', ').slice(0, 60) });
+      S.cart = {}; saveLocal(); S.busy = false;
+      sparkBurst(); location.replace('#track/' + id); NAV[NAV.length - 1] = '#track/' + id;
+    } catch(err){ S.busy = false; console.error(err); toast('Could not place the order. Check your internet and try again.'); render(true); }
+    return;
+  }
+  if (t.closest('#book') && !S.busy){
+    const r = byId(S.vr.ride); if (!r || S.vr.slot === null) return;
+    const btn = $('#book'); S.busy = true; btn.classList.add('loading'); btn.disabled = true;
+    const o = { kind:'vr', ride:r.id, rideName:r.name, mins:r.mins, slotMin:S.vr.slot, date: todayKey(), items: [], total: r.price, name: S.form.name.trim(), phone: S.form.phone };
+    try {
+      const { id, no } = await DB.placeOrder(o);
+      notifySeller(orderMessage({ ...o, id, no }));
+      setTimeout(watchMine, 0);
+      S.mine.unshift({ id, no, kind:'vr', t: Date.now(), label: r.name + ' at ' + time12(S.vr.slot) });
+      S.vr.slot = null; saveLocal(); S.busy = false;
+      sparkBurst(); location.replace('#track/' + id); NAV[NAV.length - 1] = '#track/' + id;
+    } catch(err){ S.busy = false; S.vr.slot = null; toast(err.message === 'taken' ? 'Sorry, that slot was just taken. Pick another time.' : 'Could not book. Check your internet and try again.'); render(true); }
+    return;
+  }
+
+  /* admin */
+  const A = S.admin;
+  const tab = t.closest('[data-tab]'); if (tab){ A.tab = tab.dataset.tab; A.editing = false; render(false); return; }
+  const fl = t.closest('[data-filter]'); if (fl){ A.filter = fl.dataset.filter; render(true); return; }
+  if (t.closest('#logout')){ await DB.signOut(); return; }
+  if (t.closest('#sound')){ A.sound = !A.sound; if (A.sound) ding(); render(true); return; }
+  const st = t.closest('[data-st]');
+  if (st){ st.disabled = true; try { await DB.updateOrder(st.dataset.st, { status: st.dataset.to }); toast('Updated #' + pad3((A.orders.find(o => o.id === st.dataset.st)||{}).no || '')); } catch(err){ toast('Update failed: ' + err.message); st.disabled = false; } return; }
+  const cn = t.closest('[data-cancel]');
+  if (cn){ const o = A.orders.find(x => x.id === cn.dataset.cancel); if (o && cn.dataset.sure){ await DB.cancelOrder(o); toast('Cancelled #' + pad3(o.no)); } else if (o){ cn.dataset.sure = '1'; cn.textContent = 'Tap again to cancel'; setTimeout(() => { if (cn.isConnected){ delete cn.dataset.sure; cn.textContent = 'Cancel'; } }, 3000); } return; }
+  const del = t.closest('[data-del]');
+  if (del){ if (del.dataset.sure){ await DB.deleteItem(del.dataset.del); A.editing = false; toast('Deleted'); render(true); } else { del.dataset.sure = '1'; del.textContent = 'Tap again to delete'; } return; }
+  const addsec = t.closest('[data-addsec]');
+  if (addsec){
+    const sec = addsec.dataset.addsec;
+    const it = { id: slug(sec === 'vr' ? 'ride' : 'item'), section: sec, group: sec === 'food' ? 'Bites' : '', name: sec === 'vr' ? 'New ride' : 'New item', desc: '', price: 50, sort: Date.now(), soldOut: true, ...(sec === 'vr' ? { mins: 3, tint: '#9DB2FF', icon: 'vr' } : {}) };
+    await DB.saveItem(it); A.editing = false; toast('Added. Edit it, then turn off "' + (sec === 'vr' ? 'Paused' : 'Sold out') + '" to show it.'); render(true);
+    return;
+  }
+  if (t.closest('#seed')){ await DB.seed(); toast('Default menu saved'); return; }
+  if (t.closest('#reset')){ if (t.dataset.sure){ await DB.resetDemo(); S.mine = []; saveLocal(); toast('Demo data cleared'); } else { t.dataset.sure = '1'; t.textContent = 'Tap again to clear all demo orders'; } return; }
+});
+
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.drawer) setDrawer(false); });
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'fb-text') S.fb.text = e.target.value;
+  if (e.target.id === 'fb-name') S.fb.name = e.target.value;
+});
+document.addEventListener('input', (e) => { if (route().r === 'admin' && e.target.closest('form.ed, #settings')) S.admin.editing = true; });
+document.addEventListener('change', async (e) => {
+  // instant save for sold-out toggle
+  const cb = e.target;
+  if (cb.name === 'soldOut' && cb.closest('form.ed')){
+    const it = byId(cb.closest('form.ed').dataset.item); if (!it) return;
+    await DB.saveItem({ ...it, soldOut: cb.checked }); toast(it.name + (cb.checked ? ' marked sold out' : ' is back on the menu'));
+  }
+});
+document.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, A = S.admin;
+  if (f.id === 'fbform'){
+    if (!S.fb.rating || S.fb.busy) return;
+    S.fb.busy = true; const btn = $('#fb-send'); btn.classList.add('loading'); btn.disabled = true;
+    try {
+      await DB.addFeedback({ rating: S.fb.rating, tags: S.fb.tags.slice(0, 5), text: S.fb.text.trim().slice(0, 500), name: S.fb.name.trim().slice(0, 40) });
+      S.fb.sent = true; S.fb.busy = false; S.fb.auto = notifySeller(feedbackMessage()); sparkBurst(); toast('Thanks for the feedback! 🪔'); render(true);
+    } catch(err){ S.fb.busy = false; toast('Could not send. Check your internet and try again.'); render(true); }
+    return;
+  }
+  if (f.id === 'login'){
+    const btn = f.querySelector('button[type=submit]'); btn.classList.add('loading');
+    try { await DB.signIn(($('#a-email')||{}).value, $('#a-pw').value); ding(); }
+    catch(err){ A.err = DB.demo ? 'Wrong PIN.' : 'Login failed. Check the email and password.'; render(true); }
+    return;
+  }
+  if (f.classList.contains('ed')){
+    const it = byId(f.dataset.item); if (!it) return;
+    const fd = new FormData(f);
+    const upd = { ...it, name: fd.get('name').trim(), desc: (fd.get('desc')||'').trim(), price: Math.max(0, Number(fd.get('price'))||0), photo: (fd.get('photo')||'').trim(), soldOut: !!fd.get('soldOut') };
+    if (fd.has('mins')) upd.mins = Math.max(1, Number(fd.get('mins'))||1);
+    if (fd.has('group')) upd.group = (fd.get('group')||'').trim();
+    try { await DB.saveItem(upd); A.editing = false; toast('Saved ' + upd.name); render(true); } catch(err){ toast('Save failed: ' + err.message); }
+    return;
+  }
+  if (f.id === 'settings'){
+    const fd = new FormData(f);
+    const s = { delivery: !!fd.get('delivery'), deliveryFee: Math.max(0, Number(fd.get('deliveryFee'))||0), open: !!fd.get('open'), notice: fd.get('notice').trim(), upiId: fd.get('upiId').trim(), sellerWhatsApp: fd.get('sellerWhatsApp').replace(/\D/g,''), festName: fd.get('festName').trim(), instagram: fd.get('instagram').replace(/^@/,'').trim(), vrStart: fd.get('vrStart'), vrEnd: fd.get('vrEnd'), vrGap: Math.max(2, Number(fd.get('vrGap'))||10) };
+    try { await DB.saveSettings(s); A.editing = false; toast('Settings saved'); render(true); } catch(err){ toast('Save failed: ' + err.message); }
+  }
+});
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+(async function boot(){
+  try { Object.assign(DB, CONFIG.firebase ? await makeFirebaseDB() : makeLocalDB()); }
+  catch(err){ console.error(err); Object.assign(DB, makeLocalDB()); toast('Offline mode'); }
+  DB.watchItems((items) => { S.itemsFromDefaults = items === DEFAULT_ITEMS || items.length === DEFAULT_ITEMS.length && items.every((x,i) => x === DEFAULT_ITEMS[i]); S.items = items; refresh(); });
+  DB.watchSettings((s) => { S.settings = s; slotDate = null; if (route().r === 'vr') ensureSlots(); refresh(); });
+  S.mine = S.mine.filter(m => Date.now() - m.t < 3 * 24 * 3600 * 1000); saveLocal(); watchMine();
+  addEventListener('hashchange', onRoute);
+  onRoute();
+  setInterval(() => { const r = route().r; if (r === 'vr' || (r === 'admin' && !S.admin.editing)) refresh(); }, 60000);
+})();
+</script>
+</body>
+</html>

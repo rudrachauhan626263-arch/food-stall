@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // >>> Put the dashboard login email(s) here <<<
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['mnarsale450@gmail.com'];
+    }
+
+    match /items/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    match /counters/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.n == 1 || isAdmin();
+      allow update: if request.resource.data.n == resource.data.n + 1 || isAdmin();
+    }
+
+    match /orders/{id} {
+      allow get: if true;                       // buyer's tracking link
+      allow list, update, delete: if isAdmin(); // only the stall team
+      allow create: if request.resource.data.status == 'new'
+                    && request.resource.data.total is number
+                    && request.resource.data.total >= 0
+                    && request.resource.data.total <= 10000;
+    }
+
+    match /feedback/{id} {
+      allow list, get, delete: if isAdmin();    // only the stall team reads feedback
+      allow create: if request.resource.data.rating is int
+                    && request.resource.data.rating >= 1
+                    && request.resource.data.rating <= 5
+                    && request.resource.data.text.size() <= 500;
+    }
+
+    match /slots/{id} {
+      allow read: if true;
+      allow create: if true;                    // a taken slot can't be created twice
+      allow update, delete: if isAdmin();
+    }
+  }
+}
